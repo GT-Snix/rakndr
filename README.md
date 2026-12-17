@@ -37,6 +37,18 @@ There are no accounts and no sign-up. Everything stays in your browser. The only
 
 Not ready yet. When v1 is out, it'll be a zip from Releases for Chrome, Brave, Edge and Arc (load it as an unpacked extension), and a signed file for Firefox that installs in one click.
 
+## Building it yourself
+
+You need Node 22 or newer. There are no other dependencies.
+
+```
+npm test          # run the tests
+npm run build     # builds dist/chrome and dist/firefox, plus a zip of each
+```
+
+Chrome: open `chrome://extensions`, turn on Developer mode, click Load unpacked, and pick `dist/chrome`.
+Firefox: open `about:debugging`, click This Firefox, then Load Temporary Add-on, and pick `dist/firefox/manifest.json`.
+
 ## Progress
 
 See [ROADMAP.md](ROADMAP.md) for the plan and [IDEAS.md](IDEAS.md) for the loose notes.
