@@ -1,0 +1,48 @@
+# Rakndr
+
+A small dragon that lives in your browser and keeps you honest about YouTube Shorts.
+
+This is being built in public. Version 1 doesn't exist yet. It's due on December 27, 2026, and this repo shows the progress day by day.
+
+## Why
+
+I lose hours to Shorts. I've tried blocker extensions, and every one of them failed the same way: I switched it off. A wall is easy to tear down when you're the only one who built it.
+
+So Rakndr doesn't block anything. It asks. When you open Shorts, a dragon you hatched yourself asks what you're there for, counts how many times you've come back today, and reminds you of the promise you made to it. Study time feeds it. Mindless scrolling leaves it hungry. That's the whole idea: guilt, but also motivation, because the dragon grows when you do.
+
+## What version 1 will do
+
+- A dragon egg appears when you install it, with nothing to set up. Your first focus session hatches it.
+- When it hatches, you make it a promise, like "two hours of study a day and no more than five Shorts". It remembers.
+- It sits or roams in a corner of whatever page you're on. You can shrink it or hide it.
+- Click it once for its stats: level, hunger (how much you've been slacking), mood, energy, and your streak.
+- Double click it to pet it.
+- Open YouTube Shorts and it asks what you're there for. It also counts opens (3/5 today) and how many Shorts you've swiped.
+- A focus timer that feeds it XP.
+- Reminders of your promise as system notifications, so they reach you even when the browser isn't in front.
+- A pop-out window (Chromium browsers only) so it can float over everything on your screen.
+- Friend codes for a small leaderboard with no accounts and no server (planned for right after v1).
+
+## What it won't do
+
+- It won't stop you from turning it off. Nothing in a browser can, and pretending otherwise is how the other blockers lost me.
+- It can't see other apps, only the browser.
+- It can't appear on browser-internal pages like `chrome://` or the extension stores.
+
+## Privacy
+
+There are no accounts and no sign-up. Everything stays in your browser. The only thing that will ever leave it is your leaderboard score, encrypted, and only if you choose to share a friend code.
+
+## Install
+
+Not ready yet. When v1 is out, it'll be a zip from Releases for Chrome, Brave, Edge and Arc (load it as an unpacked extension), and a signed file for Firefox that installs in one click.
+
+## Progress
+
+See [ROADMAP.md](ROADMAP.md) for the plan and [IDEAS.md](IDEAS.md) for the loose notes.
+
+## License
+
+GPL-3.0, with one extra term: if you share a copy or a fork, keep the credit to Rakndr by GT-Snix. See [NOTICE](NOTICE).
+
+Built by GT-Snix, with Claude.
