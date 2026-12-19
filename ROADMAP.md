@@ -5,7 +5,7 @@ Version 1 is due on December 27, 2026. I'll tick things off here as they land.
 ## v1.0
 
 - [x] Day 1: extension skeleton that runs in both Chrome and Firefox, saved state, build script
-- [ ] Day 2: dragon pixel art (egg, hatchling, idle, happy, sad, hungry, being petted)
+- [x] Day 2: dragon pixel art (egg, hatchling, idle, happy, sad, hungry, being petted)
 - [ ] Day 3: dragon on the page: sit or roam, drag, shrink or hide, click for stats, double click to pet
 - [ ] Day 4: Shorts detection, the "what are you here for?" prompt, daily open limit, swipe counter
 - [ ] Day 5: focus timer, XP and levels, hunger, mood, energy, streak

@@ -1,6 +1,6 @@
 {
   "name": "rakndr",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "A small dragon that lives in your browser and keeps you honest about YouTube Shorts.",
   "license": "GPL-3.0-only",
@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "icons": "node scripts/make-icons.mjs",
+    "sheet": "node scripts/make-sheet.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "engines": {

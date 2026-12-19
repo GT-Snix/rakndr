@@ -4,6 +4,8 @@ A small dragon that lives in your browser and keeps you honest about YouTube Sho
 
 This is being built in public. Version 1 doesn't exist yet. It's due on December 27, 2026, and this repo shows the progress day by day.
 
+![The egg, the hatching, and the dragon happy, idle, petted, hungry and sad](docs/dragon.gif)
+
 ## Why
 
 I lose hours to Shorts. I've tried blocker extensions, and every one of them failed the same way: I switched it off. A wall is easy to tear down when you're the only one who built it.
@@ -43,6 +45,7 @@ You need Node 22 or newer. There are no other dependencies.
 
 ```
 npm test          # run the tests
+npm run sheet     # redraws docs/dragon-sheet.png from the pixel art
 npm run build     # builds dist/chrome and dist/firefox, plus a zip of each
 ```
 
@@ -51,7 +54,7 @@ Firefox: open `about:debugging`, click This Firefox, then Load Temporary Add-on,
 
 ## Progress
 
-See [ROADMAP.md](ROADMAP.md) for the plan and [IDEAS.md](IDEAS.md) for the loose notes.
+See [ROADMAP.md](ROADMAP.md) for the plan and [IDEAS.md](IDEAS.md) for the loose notes. Want to draw? [docs/ART.md](docs/ART.md) explains how the dragon is made.
 
 ## License
 

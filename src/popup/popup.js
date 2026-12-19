@@ -1,9 +1,19 @@
 import { levelFor } from "../core/state.js";
+import { play, poseFor } from "../art/dragon.js";
 
 const $ = (id) => document.getElementById(id);
 
+let pose, stop;
+function showPose(next) {
+  if (next === pose) return;
+  stop?.();
+  pose = next;
+  stop = play($("dragon"), pose);
+}
+
 function render(state) {
   const { dragon, today, settings, streak } = state;
+  showPose(poseFor(dragon));
   $("stage").textContent = dragon.stage === "egg"
     ? "An egg. Start a focus session to hatch it."
     : `${dragon.name ?? "Your dragon"} is a ${dragon.stage}.`;
