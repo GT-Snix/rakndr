@@ -1,4 +1,4 @@
-import { levelFor } from "../core/state.js";
+import { levelFor, shortsLimit } from "../core/state.js";
 import { play, poseFor } from "../art/dragon.js";
 
 const $ = (id) => document.getElementById(id);
@@ -18,13 +18,22 @@ function render(state) {
     ? "An egg. Start a focus session to hatch it."
     : `${dragon.name ?? "Your dragon"} is a ${dragon.stage}.`;
   $("level").textContent = levelFor(dragon.xp);
-  $("shorts").textContent = `${today.shortsOpens}/${state.promise?.shortsLimit ?? settings.shortsLimit}`;
+  $("shorts").textContent = `${today.shortsOpens}/${shortsLimit(state)}`;
   $("streak").textContent = `${streak.count} day${streak.count === 1 ? "" : "s"}`;
   $("hidden").checked = settings.hidden;
+  $("small").checked = settings.size === "small";
+  $("roam").checked = settings.mode === "roam";
 }
 
-$("hidden").addEventListener("change", async (e) => {
-  render(await chrome.runtime.sendMessage({ type: "set-settings", settings: { hidden: e.target.checked } }));
-});
+const toSettings = {
+  hidden: (on) => ({ hidden: on }),
+  small: (on) => ({ size: on ? "small" : "normal" }),
+  roam: (on) => ({ mode: on ? "roam" : "sit" }),
+};
+for (const [id, settings] of Object.entries(toSettings)) {
+  $(id).addEventListener("change", async (e) => {
+    render(await chrome.runtime.sendMessage({ type: "set-settings", settings: settings(e.target.checked) }));
+  });
+}
 
 render(await chrome.runtime.sendMessage({ type: "get-state" }));

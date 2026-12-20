@@ -57,6 +57,13 @@ const BODY = mirror([
   "....oooooo..",
 ]);
 
+// Walking: the same body with one foot off the ground.
+const liftFoot = (left) => BODY.map((row, i) => {
+  if (i < 7) return row;
+  const lifted = i === 7 ? "....oooooooo" : "............";
+  return left ? lifted + row.slice(12) : row.slice(0, 12) + [...lifted].reverse().join("");
+});
+
 const WINGS_UP = mirror([
   "oo..........",
   "oao.........",
@@ -144,11 +151,11 @@ function compose(layers) {
 }
 
 // dip moves the head down a pixel, which reads as breathing.
-function dragon(face, { dip = 0, wings = WINGS_UP, wingY = 13, tail = TAIL, extra = [] } = {}) {
+function dragon(face, { dip = 0, wings = WINGS_UP, wingY = 13, tail = TAIL, body = BODY, extra = [] } = {}) {
   return compose([
     [18, 17, tail],
     [0, wingY, wings],
-    [0, 15, BODY],
+    [0, 15, body],
     [0, dip, HEAD],
     ...FACES[face].map(([x, y, rows]) => [x, y + dip, rows]),
     ...extra,
@@ -160,6 +167,10 @@ const egg = (dx = 0, extra = []) => compose([[4 + dx, 10, EGG], ...extra]);
 // Each pose is a list of [frame, milliseconds] that loops.
 export const POSES = {
   egg: [[egg(), 2400], [egg(-1), 110], [egg(), 80], [egg(1), 110], [egg(), 80], [egg(-1), 110]],
+  eggPetted: [
+    [egg(-1, [[10, 5, HEART]]), 160], [egg(1, [[11, 4, HEART]]), 160],
+    [egg(-1, [[12, 3, HEART]]), 160], [egg(1, [[11, 2, HEART]]), 160],
+  ],
   hatching: [[egg(0, CRACK_1), 500], [egg(-1, CRACK_1), 90], [egg(1, CRACK_1), 90], [egg(0, CRACK_2), 600]],
   idle: [
     [dragon("open"), 900],
@@ -167,6 +178,12 @@ export const POSES = {
     [dragon("open"), 900],
     [dragon("blink", { dip: 1 }), 140],
     [dragon("open", { dip: 1, tail: TAIL_FLICK }), 760],
+  ],
+  walk: [
+    [dragon("open", { body: liftFoot(true) }), 180],
+    [dragon("open", { dip: 1 }), 120],
+    [dragon("open", { body: liftFoot(false), tail: TAIL_FLICK }), 180],
+    [dragon("open", { dip: 1 }), 120],
   ],
   happy: [
     [dragon("happy", { wingY: 12, tail: TAIL_FLICK }), 260],

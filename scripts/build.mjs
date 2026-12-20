@@ -6,6 +6,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
+import { bundle } from "./bundle.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -50,6 +51,7 @@ for (const name of names) {
     recursive: true,
     filter: (p) => !p.endsWith("manifest.base.json") && !p.endsWith(".DS_Store"),
   });
+  writeFileSync(join(out, "content", "dragon.js"), bundle(join(src, "content", "dragon.js")));
   writeFileSync(join(out, "manifest.json"), JSON.stringify(make(base), null, 2) + "\n");
 
   const zip = join(dist, `rakndr-${name}-${base.version}.zip`);

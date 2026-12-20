@@ -5,4 +5,4 @@ h1 { margin: 0 0 2px; font-size: 16px; }
 dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0 0 12px; }
 dt { color: #6b6357; }
 dd { margin: 0; font-weight: 600; text-align: right; }
-.row { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.row { margin-top: 4px; display: flex; gap: 6px; align-items: center; cursor: pointer; }

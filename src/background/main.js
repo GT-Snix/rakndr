@@ -1,6 +1,7 @@
 // Background worker: owns the state and the daily clock.
 // Chrome runs this as a service worker, Firefox as a background script.
 
+import { pet } from "../core/state.js";
 import { load, save, update } from "../core/store.js";
 
 const TICK = "rakndr-tick";
@@ -31,6 +32,8 @@ async function handle(msg) {
       return load();
     case "set-settings":
       return update((s) => ({ ...s, settings: { ...s.settings, ...msg.settings } }));
+    case "pet":
+      return update(pet);
     default:
       throw new Error(`unknown message: ${msg?.type}`);
   }

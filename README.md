@@ -6,6 +6,8 @@ This is being built in public. Version 1 doesn't exist yet. It's due on December
 
 ![The egg, the hatching, and the dragon happy, idle, petted, hungry and sad](docs/dragon.gif)
 
+![The dragon on a web page, showing its stats](docs/on-page.png)
+
 ## Why
 
 I lose hours to Shorts. I've tried blocker extensions, and every one of them failed the same way: I switched it off. A wall is easy to tear down when you're the only one who built it.
@@ -54,7 +56,7 @@ Firefox: open `about:debugging`, click This Firefox, then Load Temporary Add-on,
 
 ## Progress
 
-See [ROADMAP.md](ROADMAP.md) for the plan and [IDEAS.md](IDEAS.md) for the loose notes. Want to draw? [docs/ART.md](docs/ART.md) explains how the dragon is made.
+See [ROADMAP.md](ROADMAP.md) for the plan and [IDEAS.md](IDEAS.md) for the loose notes. Want to draw? [docs/ART.md](docs/ART.md) explains how the dragon is made. Want to write? The things it says are in [src/core/lines.js](src/core/lines.js).
 
 ## License
 

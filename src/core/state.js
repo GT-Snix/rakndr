@@ -7,7 +7,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   hidden: false,        // dragon hidden on pages
   size: "normal",       // "normal" | "small"
   mode: "sit",          // "sit" | "roam"
-  corner: "bottom-right",
+  spot: Object.freeze({ x: 1, y: 1 }), // 0..1 across and down the window; 1,1 is bottom right
   shortsLimit: 5,       // Shorts opens allowed per day
   notifications: true,
 });
@@ -36,6 +36,7 @@ export function defaultState(now) {
       hunger: 20,       // 0 full .. 100 starving (rises when you slack)
       mood: 70,         // 0 miserable .. 100 delighted
       energy: 60,       // 0 drained .. 100 fired up (study fills it)
+      lastPetAt: null,
     },
     promise: null,      // { text, studyMinutes, shortsLimit, madeAt }
     today: emptyDay(dayKey(now)),
@@ -63,12 +64,25 @@ export function normalize(saved, now) {
   };
 }
 
+// Shorts opens allowed per day. A promise overrides the setting.
+export function shortsLimit(state) {
+  return state.promise?.shortsLimit ?? state.settings.shortsLimit;
+}
+
+// Petting cheers the dragon up, but only once a minute: you can't pet your way
+// out of a day of Shorts.
+export const PET_COOLDOWN_MS = 60_000;
+export function pet(state, now) {
+  if (now - (state.dragon.lastPetAt ?? 0) < PET_COOLDOWN_MS) return state;
+  const mood = Math.min(100, state.dragon.mood + 2);
+  return { ...state, dragon: { ...state.dragon, mood, lastPetAt: now } };
+}
+
 // A day is kept if Shorts stayed within the limit and, once a promise
 // exists, the promised study time was met.
 export function dayKept(day, state) {
-  const limit = state.promise?.shortsLimit ?? state.settings.shortsLimit;
   const study = state.promise?.studyMinutes ?? 0;
-  return day.shortsOpens <= limit && day.studyMinutes >= study;
+  return day.shortsOpens <= shortsLimit(state) && day.studyMinutes >= study;
 }
 
 function previousDayKey(key) {
