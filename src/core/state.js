@@ -20,7 +20,7 @@ export function dayKey(time) {
 }
 
 export function emptyDay(key) {
-  return { date: key, shortsOpens: 0, shortsSwiped: 0, studyMinutes: 0, xpEarned: 0 };
+  return { date: key, shortsOpens: 0, shortsSwiped: 0, shortsLeft: 0, studyMinutes: 0, xpEarned: 0 };
 }
 
 export function defaultState(now) {
@@ -37,6 +37,7 @@ export function defaultState(now) {
       mood: 70,         // 0 miserable .. 100 delighted
       energy: 60,       // 0 drained .. 100 fired up (study fills it)
       lastPetAt: null,
+      lastLeftShortsAt: null,
     },
     promise: null,      // { text, studyMinutes, shortsLimit, madeAt }
     today: emptyDay(dayKey(now)),
@@ -76,6 +77,43 @@ export function pet(state, now) {
   if (now - (state.dragon.lastPetAt ?? 0) < PET_COOLDOWN_MS) return state;
   const mood = Math.min(100, state.dragon.mood + 2);
   return { ...state, dragon: { ...state.dragon, mood, lastPetAt: now } };
+}
+
+const clamp100 = (n) => Math.max(0, Math.min(100, n));
+
+// Opening Shorts. It costs a little within your limit and a lot past it.
+// The first Short you land on counts as watched.
+export function shortsOpened(state) {
+  const today = { ...state.today, shortsOpens: state.today.shortsOpens + 1, shortsSwiped: state.today.shortsSwiped + 1 };
+  const over = today.shortsOpens > shortsLimit(state);
+  const dragon = {
+    ...state.dragon,
+    mood: clamp100(state.dragon.mood - (over ? 8 : 2)),
+    hunger: clamp100(state.dragon.hunger + (over ? 6 : 2)),
+  };
+  return { ...state, today, dragon };
+}
+
+// Every further Short you swipe to.
+export function shortsSwiped(state) {
+  const today = { ...state.today, shortsSwiped: state.today.shortsSwiped + 1 };
+  return { ...state, today, dragon: { ...state.dragon, hunger: clamp100(state.dragon.hunger + 1) } };
+}
+
+// Choosing to leave Shorts. Rewarded at most every 10 minutes, so opening and
+// leaving over and over doesn't farm XP.
+export const LEAVE_REWARD_COOLDOWN_MS = 10 * 60_000;
+export function leftShorts(state, now) {
+  const today = { ...state.today, shortsLeft: state.today.shortsLeft + 1 };
+  if (now - (state.dragon.lastLeftShortsAt ?? 0) < LEAVE_REWARD_COOLDOWN_MS) return { ...state, today };
+  const dragon = {
+    ...state.dragon,
+    xp: state.dragon.xp + 5,
+    mood: clamp100(state.dragon.mood + 4),
+    hunger: clamp100(state.dragon.hunger - 4),
+    lastLeftShortsAt: now,
+  };
+  return { ...state, today: { ...today, xpEarned: today.xpEarned + 5 }, dragon };
 }
 
 // A day is kept if Shorts stayed within the limit and, once a promise

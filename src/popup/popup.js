@@ -19,6 +19,7 @@ function render(state) {
     : `${dragon.name ?? "Your dragon"} is a ${dragon.stage}.`;
   $("level").textContent = levelFor(dragon.xp);
   $("shorts").textContent = `${today.shortsOpens}/${shortsLimit(state)}`;
+  $("swiped").textContent = today.shortsSwiped;
   $("streak").textContent = `${streak.count} day${streak.count === 1 ? "" : "s"}`;
   $("hidden").checked = settings.hidden;
   $("small").checked = settings.size === "small";

@@ -1,7 +1,7 @@
 // Background worker: owns the state and the daily clock.
 // Chrome runs this as a service worker, Firefox as a background script.
 
-import { pet } from "../core/state.js";
+import { leftShorts, pet, shortsOpened, shortsSwiped } from "../core/state.js";
 import { load, save, update } from "../core/store.js";
 
 const TICK = "rakndr-tick";
@@ -32,6 +32,12 @@ async function handle(msg) {
       return load();
     case "set-settings":
       return update((s) => ({ ...s, settings: { ...s.settings, ...msg.settings } }));
+    case "shorts-open":
+      return update(shortsOpened);
+    case "shorts-swipe":
+      return update(shortsSwiped);
+    case "shorts-leave":
+      return update(leftShorts);
     case "pet":
       return update(pet);
     default:

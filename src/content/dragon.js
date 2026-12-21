@@ -34,7 +34,8 @@ const CSS = `
   .value { text-align: right; font-weight: 600; white-space: nowrap; }
   .bar { height: 8px; border-radius: 2px; background: #e6dcc6; overflow: hidden; }
   .fill { height: 100%; }
-  .facts { display: flex; justify-content: space-between; margin: 10px 0; color: #6b6357; }
+  .facts { display: flex; justify-content: space-between; margin: 10px 0 0; color: #6b6357; }
+  .facts + .buttons { margin-top: 10px; }
   .facts b { color: #1d1b18; }
   .buttons { display: flex; gap: 6px; }
   .buttons button { flex: 1 1 auto; padding: 5px 4px; border: 1px solid #cbb184; border-radius: 6px; background: #fff;
@@ -45,12 +46,9 @@ const CSS = `
   .hint { margin: 8px 0 0; font-size: 11px; color: #6b6357; }
 `;
 
-const el = (tag, className, ...children) => {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  node.append(...children);
-  return node;
-};
+import { el } from "./ui.js";
+import { watchShorts } from "./shorts.js";
+import { CHEERS } from "../core/shorts.js";
 
 const view = () => ({ width: document.documentElement.clientWidth || innerWidth, height: innerHeight });
 
@@ -100,6 +98,7 @@ class Pet {
     };
     this.streak = el("b");
     this.shorts = el("b");
+    this.swiped = el("b");
     const button = (label, onClick) => {
       const b = el("button", "", label);
       b.type = "button";
@@ -117,7 +116,8 @@ class Pet {
       row("hunger", "Hunger", "#a8443f"),
       row("mood", "Mood", "#6fa060"),
       row("energy", "Energy", "#4b94b8"),
-      el("div", "facts", el("span", "", "Streak ", this.streak), el("span", "", "Shorts today ", this.shorts)),
+      el("div", "facts", el("span", "", "Streak ", this.streak), el("span", "", "Shorts opened ", this.shorts)),
+      el("div", "facts", el("span", "", "Shorts watched today ", this.swiped)),
       el("div", "buttons", this.petButton, this.sizeButton, this.modeButton, this.hideButton),
       this.hint,
     );
@@ -153,6 +153,7 @@ class Pet {
     for (const key of ["hunger", "mood", "energy"]) show(key, dragon[key], `${Math.round(dragon[key])}%`);
     this.streak.textContent = `${streak.count} day${streak.count === 1 ? "" : "s"}`;
     this.shorts.textContent = `${today.shortsOpens}/${shortsLimit(state)}`;
+    this.swiped.textContent = today.shortsSwiped;
     this.sizeButton.textContent = settings.size === "small" ? "Bigger" : "Smaller";
     this.modeButton.textContent = settings.mode === "roam" ? "Sit" : "Roam";
     this.modeButton.disabled = this.isEgg;
@@ -298,9 +299,9 @@ class Pet {
   // like space to pause a video keep working. Keyboard users keep their place.
   letGo() { if (this.byPointer) this.root.activeElement?.blur(); }
 
-  openCard() {
+  openCard(line = pickLine(poseFor(this.state.dragon), this.state)) {
     this.stopWalking();
-    this.line.textContent = pickLine(poseFor(this.state.dragon), this.state);
+    this.line.textContent = line;
     this.card.hidden = false;
     this.button.setAttribute("aria-expanded", "true");
     this.moveCard();
@@ -355,6 +356,7 @@ class Pet {
   }
 }
 
+const CHEER_KEY = "rakndr-cheer";
 let onPage = null; // the dragon on this page, if it isn't hidden
 
 function show(state) {
@@ -370,5 +372,13 @@ if (window.top === window && document.contentType === "text/html" && !document.g
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "local" && changes[STORAGE_KEY]) show(changes[STORAGE_KEY].newValue);
   });
-  chrome.runtime.sendMessage({ type: "get-state" }).then(show, () => {});
+  chrome.runtime.sendMessage({ type: "get-state" }).then((state) => {
+    show(state);
+    // Set by the Shorts question when you chose to leave: say well done.
+    if (sessionStorage.getItem(CHEER_KEY)) {
+      sessionStorage.removeItem(CHEER_KEY);
+      onPage?.openCard(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+    }
+  }, () => {});
+  watchShorts();
 }
