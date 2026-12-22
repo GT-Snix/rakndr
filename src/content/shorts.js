@@ -7,6 +7,7 @@
 import { el } from "./ui.js";
 import { question, shortsId } from "../core/shorts.js";
 import { shortsLimit } from "../core/state.js";
+import { focusLeftMs } from "../core/focus.js";
 import { play, poseFor } from "../art/dragon.js";
 
 const CHECK_MS = 400;          // YouTube changes page without reloading, so look often
@@ -107,6 +108,7 @@ export function watchShorts() {
       opens: state.today.shortsOpens,
       limit: shortsLimit(state),
       swiped: visit?.seen.size ?? 0,
+      focusMinutesLeft: Math.ceil(focusLeftMs(state, Date.now()) / 60_000),
     });
     ui.title.textContent = title;
     ui.detail.textContent = detail;

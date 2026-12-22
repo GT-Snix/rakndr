@@ -38,8 +38,11 @@ export function defaultState(now) {
       energy: 60,       // 0 drained .. 100 fired up (study fills it)
       lastPetAt: null,
       lastLeftShortsAt: null,
+      sessions: 0,      // focus sessions finished
     },
     promise: null,      // { text, studyMinutes, shortsLimit, madeAt }
+    focus: null,        // { startedAt, minutes, endsAt } while a session runs
+    vitalsAt: now,      // when hunger, mood and energy were last updated
     today: emptyDay(dayKey(now)),
     history: [],        // past days, oldest first, capped
     streak: { count: 0, best: 0, lastKeptDate: null },
@@ -79,7 +82,7 @@ export function pet(state, now) {
   return { ...state, dragon: { ...state.dragon, mood, lastPetAt: now } };
 }
 
-const clamp100 = (n) => Math.max(0, Math.min(100, n));
+export const clamp100 = (n) => Math.max(0, Math.min(100, n));
 
 // Opening Shorts. It costs a little within your limit and a lot past it.
 // The first Short you land on counts as watched.
@@ -136,6 +139,8 @@ export function rollover(state, now) {
   const finished = state.today;
   const kept = dayKept(finished, state);
   const streak = { ...state.streak };
+  // A kept day is worth 20 XP.
+  const dragon = kept ? { ...state.dragon, xp: state.dragon.xp + 20 } : state.dragon;
   if (kept) {
     streak.count = streak.lastKeptDate === previousDayKey(finished.date) ? streak.count + 1 : 1;
     streak.lastKeptDate = finished.date;
@@ -149,6 +154,7 @@ export function rollover(state, now) {
 
   return {
     ...state,
+    dragon,
     today: emptyDay(key),
     history: [...state.history, { ...finished, kept }].slice(-HISTORY_CAP),
     streak,

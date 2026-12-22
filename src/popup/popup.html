@@ -9,8 +9,21 @@
   <canvas id="dragon" width="24" height="24" aria-hidden="true"></canvas>
   <h1>Rakndr</h1>
   <p id="stage">Loading…</p>
+  <section class="focus" aria-labelledby="focus-title">
+    <h2 id="focus-title">Focus</h2>
+    <div id="idle" class="lengths">
+      <button type="button" data-minutes="15">15 min</button>
+      <button type="button" data-minutes="25">25 min</button>
+      <button type="button" data-minutes="50">50 min</button>
+    </div>
+    <div id="running" hidden>
+      <p class="left"><span id="left">0:00</span> left</p>
+      <button type="button" id="stop">Stop early</button>
+    </div>
+  </section>
   <dl>
     <dt>Level</dt><dd id="level">–</dd>
+    <dt>Studied today</dt><dd id="studied">–</dd>
     <dt>Shorts opened today</dt><dd id="shorts">–</dd>
     <dt>Shorts watched today</dt><dd id="swiped">–</dd>
     <dt>Streak</dt><dd id="streak">–</dd>

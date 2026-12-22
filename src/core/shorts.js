@@ -15,7 +15,16 @@ export function ordinal(n) {
 }
 
 // What the dragon asks. `why` is "open", "one-done" or "time-up".
-export function question(why, { opens, limit, swiped }) {
+export function question(why, { opens, limit, swiped, focusMinutesLeft = 0 }) {
+  const asked = ask(why, { opens, limit, swiped });
+  if (focusMinutesLeft > 0) {
+    const left = focusMinutesLeft === 1 ? "1 minute" : `${focusMinutesLeft} minutes`;
+    asked.detail = `You're in a focus session, ${left} left. ${asked.detail}`;
+  }
+  return asked;
+}
+
+function ask(why, { opens, limit, swiped }) {
   if (why === "one-done") {
     return { title: "That was one.", detail: "Still here for something?" };
   }

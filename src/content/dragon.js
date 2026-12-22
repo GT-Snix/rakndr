@@ -8,6 +8,7 @@ import { levelFor, shortsLimit, xpForLevel } from "../core/state.js";
 import { STORAGE_KEY } from "../core/store.js";
 import { placeCard, toPixels, toSpot } from "../core/place.js";
 import { pickLine } from "../core/lines.js";
+import { focusLeftMs, formatLeft } from "../core/focus.js";
 import { play, poseFor } from "../art/dragon.js";
 
 const SIZES = { normal: 96, small: 48 }; // whole multiples of 24 keep the pixels crisp
@@ -22,6 +23,13 @@ const CSS = `
   .pet.dragging { cursor: grabbing; }
   .pet:focus { outline: none; }
   .pet:focus-visible { outline: 3px solid #e59a4a; }
+  .timer { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); padding: 1px 7px;
+           border: 2px solid #2e2a26; border-radius: 999px; background: #faf7f1; color: #1d1b18;
+           font: 700 11px/1.3 system-ui, sans-serif; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .timer[hidden] { display: none; }
+  .focusing { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px;
+              padding: 6px 8px; border-radius: 6px; background: #eef4ea; }
+  .focusing[hidden] { display: none; }
   canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none;
            filter: drop-shadow(0 0 1px rgba(255,250,236,.9)) drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
   .card { position: fixed; left: 0; top: 0; width: 248px; padding: 12px 14px; border: 2px solid #2e2a26;
@@ -38,9 +46,12 @@ const CSS = `
   .facts + .buttons { margin-top: 10px; }
   .facts b { color: #1d1b18; }
   .buttons { display: flex; gap: 6px; }
-  .buttons button { flex: 1 1 auto; padding: 5px 4px; border: 1px solid #cbb184; border-radius: 6px; background: #fff;
+  .buttons { flex-wrap: wrap; }
+  .buttons button[hidden] { display: none; }
+  .buttons button, .focusing button { flex: 1 1 auto; padding: 5px 4px; border: 1px solid #cbb184; border-radius: 6px; background: #fff;
                     color: #1d1b18; font: inherit; cursor: pointer; }
-  .buttons button:hover { background: #f0e2bf; }
+  .focusing button { flex: 0 0 auto; padding: 3px 10px; }
+  .buttons button:hover, .focusing button:hover { background: #f0e2bf; }
   .buttons button:focus-visible { outline: 2px solid #b96f30; }
   .buttons button:disabled { opacity: .45; cursor: default; }
   .hint { margin: 8px 0 0; font-size: 11px; color: #6b6357; }
@@ -66,7 +77,9 @@ class Pet {
     style.textContent = CSS;
     this.canvas = el("canvas");
     this.canvas.width = this.canvas.height = 24;
-    this.button = el("button", "pet", this.canvas);
+    this.timer = el("span", "timer");
+    this.timer.hidden = true;
+    this.button = el("button", "pet", this.canvas, this.timer);
     this.button.type = "button";
     this.button.setAttribute("aria-label", "Rakndr: show stats");
     this.button.setAttribute("aria-expanded", "false");
@@ -109,6 +122,9 @@ class Pet {
     this.sizeButton = button("", () => this.set({ size: this.state.settings.size === "small" ? "normal" : "small" }));
     this.modeButton = button("", () => this.set({ mode: this.state.settings.mode === "roam" ? "sit" : "roam" }));
     this.hideButton = button("Hide", () => this.set({ hidden: true }));
+    this.focusButton = button("Focus 25", () => this.send({ type: "focus-start", minutes: 25 }));
+    this.focusLeft = el("span");
+    this.focusing = el("div", "focusing", this.focusLeft, button("Stop", () => this.send({ type: "focus-stop" })));
     this.hint = el("p", "hint");
     this.card.append(
       this.line,
@@ -118,7 +134,8 @@ class Pet {
       row("energy", "Energy", "#4b94b8"),
       el("div", "facts", el("span", "", "Streak ", this.streak), el("span", "", "Shorts opened ", this.shorts)),
       el("div", "facts", el("span", "", "Shorts watched today ", this.swiped)),
-      el("div", "buttons", this.petButton, this.sizeButton, this.modeButton, this.hideButton),
+      this.focusing,
+      el("div", "buttons", this.focusButton, this.petButton, this.sizeButton, this.modeButton, this.hideButton),
       this.hint,
     );
   }
@@ -157,6 +174,9 @@ class Pet {
     this.sizeButton.textContent = settings.size === "small" ? "Bigger" : "Smaller";
     this.modeButton.textContent = settings.mode === "roam" ? "Sit" : "Roam";
     this.modeButton.disabled = this.isEgg;
+    this.focusButton.hidden = !!state.focus;
+    this.focusing.hidden = !state.focus;
+    this.runClock();
     this.hint.textContent = this.isEgg
       ? "Drag to move it. It can roam once it hatches."
       : "Drag to move. Bring it back from the toolbar icon if you hide it.";
@@ -347,7 +367,22 @@ class Pet {
     }
   }
 
+  // While a focus session runs, a countdown sits under the dragon.
+  runClock() {
+    clearInterval(this.clock);
+    this.timer.hidden = !this.state.focus;
+    if (!this.state.focus) return;
+    const show = () => {
+      const left = formatLeft(focusLeftMs(this.state, Date.now()));
+      this.timer.textContent = left;
+      this.focusLeft.textContent = `Focusing: ${left} left`;
+    };
+    show();
+    this.clock = setInterval(show, 1000);
+  }
+
   remove() {
+    clearInterval(this.clock);
     this.abort();
     this.stopAnimation?.();
     for (const t of [this.walkTimer, this.petTimer, this.clickTimer]) clearTimeout(t);
