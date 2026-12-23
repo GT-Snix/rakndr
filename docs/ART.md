@@ -4,7 +4,7 @@ All the art is in [`src/art/dragon.js`](../src/art/dragon.js) as plain text. One
 
 ![Every pose](dragon-sheet.png)
 
-Rows, top to bottom: egg, petted egg, hatching, idle, walking, happy, sad, hungry, petted.
+Rows, top to bottom: egg, petted egg, hatching, hatch (played once, the moment it hatches, ending in a shell hat), idle, walking, happy, sad, hungry, petted.
 
 ## How a frame is put together
 

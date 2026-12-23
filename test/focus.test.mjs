@@ -11,20 +11,25 @@ test("a full session feeds the dragon and pays a bonus", () => {
   assert.equal(focusLeftMs(s, now + 5 * MIN), 20 * MIN);
   assert.equal(finishFocus(s, now + 10 * MIN).result, null, "not done yet");
   const { state, result } = finishFocus(s, now + 25 * MIN);
-  assert.deepEqual(result, { complete: true, minutes: 25, xp: 35, levelUp: null });
+  assert.deepEqual(result, { complete: true, hatched: true, minutes: 25, xp: 35, levelUp: null });
   assert.equal(state.focus, null);
   assert.equal(state.today.studyMinutes, 25);
   assert.equal(state.dragon.hunger, 0);
   assert.equal(state.dragon.energy, 85);
   assert.equal(state.dragon.sessions, 1);
+  assert.equal(state.dragon.stage, "hatchling", "the first finished session hatches the egg");
+  assert.equal(state.dragon.hatchedAt, now + 25 * MIN);
+  const again = finishFocus(startFocus(state, 25, now + 30 * MIN), now + 55 * MIN);
+  assert.equal(again.result.hatched, false, "it only hatches once");
 });
 
 test("stopping early counts the minutes you did, with no bonus", () => {
   const s = startFocus(defaultState(now), 50, now);
   const { state, result } = finishFocus(s, now + 12.5 * MIN, { early: true });
-  assert.deepEqual(result, { complete: false, minutes: 12, xp: 12, levelUp: null });
+  assert.deepEqual(result, { complete: false, hatched: false, minutes: 12, xp: 12, levelUp: null });
   assert.equal(state.dragon.mood, 67);
   assert.equal(state.dragon.sessions, 0);
+  assert.equal(state.dragon.stage, "egg", "stopping early doesn't hatch it");
 });
 
 test("one session at a time, and lengths are kept sensible", () => {

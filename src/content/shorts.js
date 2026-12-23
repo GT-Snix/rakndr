@@ -109,6 +109,7 @@ export function watchShorts() {
       limit: shortsLimit(state),
       swiped: visit?.seen.size ?? 0,
       focusMinutesLeft: Math.ceil(focusLeftMs(state, Date.now()) / 60_000),
+      reason: state.promise?.why ?? "",
     });
     ui.title.textContent = title;
     ui.detail.textContent = detail;

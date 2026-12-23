@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rakndr: your promise</title>
+  <link rel="stylesheet" href="promise.css">
+</head>
+<body>
+  <main>
+    <canvas id="dragon" width="24" height="24" aria-hidden="true"></canvas>
+
+    <section id="egg" hidden>
+      <h1>It hasn't hatched yet</h1>
+      <p>Finish one focus session and the egg will hatch. Then you can name it and make your promise here.</p>
+      <p class="hint">Start one from the toolbar icon, or click the egg on any page and press Focus 25.</p>
+    </section>
+
+    <form id="form" hidden novalidate>
+      <h1 id="title">It hatched.</h1>
+      <p id="intro">You did that. One focus session, and it came out of its shell. From now on it lives on your pages and watches how you spend your time. Before it does, make it a promise.</p>
+
+      <label class="field">
+        <span>Its name</span>
+        <input id="name" name="name" autocomplete="off" maxlength="20" placeholder="Ember" required>
+      </label>
+
+      <fieldset>
+        <legend>My promise</legend>
+        <p class="pledge">
+          Every day I'll study for at least
+          <select id="study" name="studyMinutes" aria-label="Minutes of study a day"></select>
+          minutes,
+        </p>
+        <p class="pledge">
+          and open YouTube Shorts at most
+          <input id="shorts" name="shortsLimit" type="number" min="0" max="50" inputmode="numeric" aria-label="Shorts a day">
+          times a day.
+        </p>
+      </fieldset>
+
+      <label class="field">
+        <span>Why? <em>Optional. It will remind you of this when it matters.</em></span>
+        <textarea id="why" name="why" rows="2" maxlength="140" placeholder="So I finish my course before March."></textarea>
+      </label>
+
+      <p id="change-note" class="note" hidden></p>
+      <p id="error" class="error" role="alert"></p>
+      <button type="submit" id="submit">I promise</button>
+    </form>
+
+    <section id="done" hidden>
+      <h1 id="done-title">Promise made.</h1>
+      <blockquote id="done-promise"></blockquote>
+      <p id="done-why" class="why"></p>
+      <p id="done-note"></p>
+      <p class="hint">You can close this tab. Your promise is in the toolbar popup whenever you want to see it.</p>
+      <button type="button" id="again" class="quiet">Change it</button>
+    </section>
+  </main>
+  <script type="module" src="promise.js"></script>
+</body>
+</html>

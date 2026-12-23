@@ -17,14 +17,15 @@ So Rakndr doesn't block anything. It asks. When you open Shorts, a dragon you ha
 ## What version 1 will do
 
 - A dragon egg appears when you install it, with nothing to set up. Your first focus session hatches it.
-- When it hatches, you make it a promise, like "two hours of study a day and no more than five Shorts". It remembers.
+- When it hatches, you name it and make it a promise, like "two hours of study a day and no more than five Shorts", plus why, in your own words. It remembers. You can change the promise, but the change starts the next day, and the dragon keeps count.
 - It sits or roams in a corner of whatever page you're on. You can shrink it or hide it.
 - Click it once for its stats: level, hunger (how much you've been slacking), mood, energy, and your streak.
 - Double click it to pet it.
 - Open YouTube Shorts and it asks what you're there for. It also counts opens (3/5 today) and how many Shorts you've swiped.
 - A focus timer that feeds it XP.
-- Reminders of your promise as system notifications, so they reach you even when the browser isn't in front.
-- A pop-out window (Chromium browsers only) so it can float over everything on your screen.
+- Reminders of your promise as system notifications: how yesterday went, an evening nudge if today's study isn't done, and when it gets hungry. Each one at most once.
+- Past your Shorts limit, it quotes your own reason back to you.
+- A pop-out window that floats over everything on your screen, where the browser supports it (Chrome, Edge, Brave; it also worked in my Firefox 162 tests).
 - Friend codes for a small leaderboard with no accounts and no server (planned for right after v1).
 
 ## What it won't do

@@ -137,6 +137,11 @@ const FACES = {
 const HEART = ["p.p", "ppp", ".p."];
 const CRACK_1 = [[10, 14, ["o...", ".o.o", "..o."]]];
 const CRACK_2 = [[8, 15, ["o...o...", ".o.o.o.o", "..o...o."]]];
+const CRACK_3 = [[6, 13, ["o.....o...", ".o...o.o..", "..o.o...o.", "...o.....o"]], [9, 18, ["o.o", ".o."]]];
+// What's left of the egg once it hatches: the top of the shell, worn as a hat.
+const SHELL_CAP = [[8, 1, ["o.o..o.o", "occoocco", "occccwco", "ohhhhhho"]]];
+const SHELLS = SHELL_CAP;
+const SPARKS = [[3, 4, ["w"]], [20, 3, ["w"]], [1, 11, ["w"]], [22, 10, ["w"]], [11, 0, ["w"]]];
 
 // Stack patches onto an empty frame. "." never paints.
 function compose(layers) {
@@ -172,6 +177,17 @@ export const POSES = {
     [egg(-1, [[12, 3, HEART]]), 160], [egg(1, [[11, 2, HEART]]), 160],
   ],
   hatching: [[egg(0, CRACK_1), 500], [egg(-1, CRACK_1), 90], [egg(1, CRACK_1), 90], [egg(0, CRACK_2), 600]],
+  // Played once, the moment the egg hatches. Ends on the new dragon.
+  hatch: [
+    [egg(0, CRACK_1), 600], [egg(-1, CRACK_1), 90], [egg(1, CRACK_1), 90], [egg(0, CRACK_1), 400],
+    [egg(0, CRACK_2), 500], [egg(-1, CRACK_2), 80], [egg(1, CRACK_2), 80], [egg(-1, CRACK_2), 80], [egg(1, CRACK_2), 80],
+    [egg(0, [...CRACK_2, ...CRACK_3]), 600], [egg(-1, [...CRACK_2, ...CRACK_3]), 70], [egg(1, [...CRACK_2, ...CRACK_3]), 70],
+    [egg(0, [...CRACK_2, ...CRACK_3, ...SPARKS]), 120],
+    [dragon("happy", { wingY: 12, extra: [...SHELLS, ...SPARKS] }), 500],
+    [dragon("happy", { dip: 1, wings: WINGS_DOWN, wingY: 15, extra: SHELLS }), 300],
+    [dragon("happy", { wingY: 12, extra: SHELLS }), 300],
+    [dragon("open", { extra: SHELLS }), 1400],
+  ],
   idle: [
     [dragon("open"), 900],
     [dragon("open", { dip: 1, tail: TAIL_FLICK }), 900],
@@ -223,15 +239,23 @@ export function drawFrame(ctx, frame, palette = PALETTES.moss) {
 }
 
 // Loops a pose on a 24x24 canvas (scale it up with CSS). Returns a stop function.
-export function play(canvas, pose, palette) {
+// With `once`, plays it through one time and then calls `done`.
+export function play(canvas, pose, palette, { once = false, done } = {}) {
   const ctx = canvas.getContext("2d");
   const frames = POSES[pose];
   const still = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   let i = 0, timer;
+  if (once && still) {
+    drawFrame(ctx, frames.at(-1)[0], palette);
+    timer = setTimeout(() => done?.(), 1500);
+    return () => clearTimeout(timer);
+  }
   const step = () => {
     const [frame, ms] = frames[i];
     drawFrame(ctx, frame, palette);
-    i = (i + 1) % frames.length;
+    i += 1;
+    if (once && i === frames.length) { timer = setTimeout(() => done?.(), ms); return; }
+    i %= frames.length;
     if (!still) timer = setTimeout(step, ms);
   };
   step();

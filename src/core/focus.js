@@ -33,8 +33,11 @@ export function finishFocus(state, now, { early = false } = {}) {
   const minutes = complete ? focus.minutes : Math.floor((now - focus.startedAt) / 60_000);
   const xp = minutes + (complete ? 10 : 0);
   const before = levelFor(state.dragon.xp);
+  // The first session you finish hatches the egg.
+  const hatched = complete && state.dragon.stage === "egg";
   const dragon = {
     ...state.dragon,
+    ...(hatched ? { stage: "hatchling", hatchedAt: now } : {}),
     xp: state.dragon.xp + xp,
     hunger: clamp100(state.dragon.hunger - minutes * 0.8),
     energy: clamp100(state.dragon.energy + minutes),
@@ -48,7 +51,7 @@ export function finishFocus(state, now, { early = false } = {}) {
   };
   return {
     state: { ...state, focus: null, dragon, today },
-    result: { complete, minutes, xp, levelUp: levelFor(dragon.xp) > before ? levelFor(dragon.xp) : null },
+    result: { complete, hatched, minutes, xp, levelUp: levelFor(dragon.xp) > before ? levelFor(dragon.xp) : null },
   };
 }
 

@@ -59,6 +59,7 @@ const CSS = `
 
 import { el } from "./ui.js";
 import { watchShorts } from "./shorts.js";
+import { canPopOut, popOut } from "./popout.js";
 import { CHEERS } from "../core/shorts.js";
 
 const view = () => ({ width: document.documentElement.clientWidth || innerWidth, height: innerHeight });
@@ -110,6 +111,7 @@ class Pet {
       return el("div", "row", el("span", "name", name), el("div", "bar", fill), value);
     };
     this.streak = el("b");
+    this.studied = el("b");
     this.shorts = el("b");
     this.swiped = el("b");
     const button = (label, onClick) => {
@@ -123,6 +125,8 @@ class Pet {
     this.modeButton = button("", () => this.set({ mode: this.state.settings.mode === "roam" ? "sit" : "roam" }));
     this.hideButton = button("Hide", () => this.set({ hidden: true }));
     this.focusButton = button("Focus 25", () => this.send({ type: "focus-start", minutes: 25 }));
+    this.nameButton = button("Name me", () => { this.closeCard(); this.send({ type: "open-promise" }); });
+    this.popButton = button("Pop out", () => this.popOut());
     this.focusLeft = el("span");
     this.focusing = el("div", "focusing", this.focusLeft, button("Stop", () => this.send({ type: "focus-stop" })));
     this.hint = el("p", "hint");
@@ -133,9 +137,9 @@ class Pet {
       row("mood", "Mood", "#6fa060"),
       row("energy", "Energy", "#4b94b8"),
       el("div", "facts", el("span", "", "Streak ", this.streak), el("span", "", "Shorts opened ", this.shorts)),
-      el("div", "facts", el("span", "", "Shorts watched today ", this.swiped)),
+      el("div", "facts", el("span", "", "Studied ", this.studied), el("span", "", "Shorts watched ", this.swiped)),
       this.focusing,
-      el("div", "buttons", this.focusButton, this.petButton, this.sizeButton, this.modeButton, this.hideButton),
+      el("div", "buttons", this.nameButton, this.focusButton, this.petButton, this.popButton, this.sizeButton, this.modeButton, this.hideButton),
       this.hint,
     );
   }
@@ -171,6 +175,11 @@ class Pet {
     this.streak.textContent = `${streak.count} day${streak.count === 1 ? "" : "s"}`;
     this.shorts.textContent = `${today.shortsOpens}/${shortsLimit(state)}`;
     this.swiped.textContent = today.shortsSwiped;
+    const goal = state.promise?.studyMinutes;
+    this.studied.textContent = goal ? `${today.studyMinutes}/${goal} min` : `${today.studyMinutes} min`;
+    this.nameButton.hidden = this.isEgg || !!state.promise;
+    this.popButton.hidden = !canPopOut() || !!this.popout;
+    this.popout?.update(state);
     this.sizeButton.textContent = settings.size === "small" ? "Bigger" : "Smaller";
     this.modeButton.textContent = settings.mode === "roam" ? "Sit" : "Roam";
     this.modeButton.disabled = this.isEgg;
@@ -178,10 +187,11 @@ class Pet {
     this.focusing.hidden = !state.focus;
     this.runClock();
     this.hint.textContent = this.isEgg
-      ? "Drag to move it. It can roam once it hatches."
+      ? "Finish a focus session to hatch it. Drag to move it."
       : "Drag to move. Bring it back from the toolbar icon if you hide it.";
 
     if (!before) return;
+    if (wasEgg && !this.isEgg) this.hatch();
     this.animate();
     const moved = wasEgg !== this.isEgg || ["size", "mode"].some((k) => before[k] !== settings[k])
       || before.spot.x !== settings.spot.x || before.spot.y !== settings.spot.y;
@@ -193,7 +203,24 @@ class Pet {
 
   // --- animation -----------------------------------------------------------
 
+  // The egg just hatched: play it once, then say hello.
+  hatch() {
+    this.stopWalking();
+    this.hatching = true;
+    this.stopAnimation?.();
+    this.pose = "hatch";
+    this.stopAnimation = play(this.canvas, "hatch", undefined, {
+      once: true,
+      done: () => {
+        this.hatching = false;
+        this.animate();
+        if (!this.state.promise) this.openCard("I'm out! You did that. Will you give me a name?");
+      },
+    });
+  }
+
   animate() {
+    if (this.hatching) return;
     const pose = document.hidden ? null
       : this.petting ? (this.isEgg ? "eggPetted" : "petted")
       : this.walking ? "walk"
@@ -230,7 +257,7 @@ class Pet {
   // Wait a few seconds, stroll somewhere along the bottom, repeat.
   planWalk() {
     this.stopWalking();
-    if (!this.roams || document.hidden || this.drag || this.petting || !this.card.hidden) return;
+    if (!this.roams || this.hatching || document.hidden || this.drag || this.petting || !this.card.hidden) return;
     this.walkTimer = setTimeout(() => {
       const target = toPixels({ x: Math.random(), y: 1 }, view(), this.size);
       const ms = (Math.abs(target.left - this.at.left) / WALK_PX_PER_SECOND) * 1000;
@@ -353,6 +380,19 @@ class Pet {
     this.send({ type: "pet" });
   }
 
+  async popOut() {
+    this.closeCard();
+    try {
+      this.popout = await popOut(this.state, {
+        send: (m) => this.send(m),
+        onClose: () => { this.popout = null; this.popButton.hidden = !canPopOut(); },
+      });
+      this.popButton.hidden = true;
+    } catch {
+      // Refused, for example without a click. The button stays.
+    }
+  }
+
   // --- talking to the background -------------------------------------------
 
   set(settings) { this.send({ type: "set-settings", settings }); }
@@ -382,6 +422,7 @@ class Pet {
   }
 
   remove() {
+    this.popout?.close();
     clearInterval(this.clock);
     this.abort();
     this.stopAnimation?.();

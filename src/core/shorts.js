@@ -15,8 +15,10 @@ export function ordinal(n) {
 }
 
 // What the dragon asks. `why` is "open", "one-done" or "time-up".
-export function question(why, { opens, limit, swiped, focusMinutesLeft = 0 }) {
+// `reason` is the why you gave in your promise; it comes back once you're past the limit.
+export function question(why, { opens, limit, swiped, focusMinutesLeft = 0, reason = "" }) {
   const asked = ask(why, { opens, limit, swiped });
+  if (why === "open" && opens > limit && reason) asked.detail += ` You also said why: "${reason}"`;
   if (focusMinutesLeft > 0) {
     const left = focusMinutesLeft === 1 ? "1 minute" : `${focusMinutesLeft} minutes`;
     asked.detail = `You're in a focus session, ${left} left. ${asked.detail}`;

@@ -40,7 +40,8 @@ export function defaultState(now) {
       lastLeftShortsAt: null,
       sessions: 0,      // focus sessions finished
     },
-    promise: null,      // { text, studyMinutes, shortsLimit, madeAt }
+    promise: null,      // { studyMinutes, shortsLimit, why, madeAt, changes, next }
+    sent: { evening: null, dayResult: null, hungry: false }, // reminders already shown
     focus: null,        // { startedAt, minutes, endsAt } while a session runs
     vitalsAt: now,      // when hunger, mood and energy were last updated
     today: emptyDay(dayKey(now)),
@@ -64,6 +65,7 @@ export function normalize(saved, now) {
     today: { ...base.today, ...saved.today },
     history: Array.isArray(saved.history) ? saved.history.slice(-HISTORY_CAP) : [],
     streak: { ...base.streak, ...saved.streak },
+    sent: { ...base.sent, ...saved.sent },
     settings: { ...base.settings, ...saved.settings },
   };
 }
@@ -120,9 +122,11 @@ export function leftShorts(state, now) {
 }
 
 // A day is kept if Shorts stayed within the limit and, once a promise
-// exists, the promised study time was met.
+// exists, the promised study time was met. The day a promise is made
+// doesn't count against it: you might make it at 11 at night.
 export function dayKept(day, state) {
-  const study = state.promise?.studyMinutes ?? 0;
+  const p = state.promise;
+  const study = p && dayKey(p.madeAt) < day.date ? p.studyMinutes : 0;
   return day.shortsOpens <= shortsLimit(state) && day.studyMinutes >= study;
 }
 
@@ -152,9 +156,16 @@ export function rollover(state, now) {
   // the dragon can't vouch for a day it didn't see.
   if (finished.date !== previousDayKey(key)) streak.count = 0;
 
+  // A changed promise starts the day after it was changed, so you can't
+  // lower the bar at 11pm to save the day.
+  const promise = state.promise?.next
+    ? { ...state.promise, ...state.promise.next, next: null }
+    : state.promise;
+
   return {
     ...state,
     dragon,
+    promise,
     today: emptyDay(key),
     history: [...state.history, { ...finished, kept }].slice(-HISTORY_CAP),
     streak,

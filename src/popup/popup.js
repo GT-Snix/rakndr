@@ -1,6 +1,7 @@
 import { levelFor, shortsLimit } from "../core/state.js";
 import { play, poseFor } from "../art/dragon.js";
 import { focusLeftMs, formatLeft } from "../core/focus.js";
+import { promiseSentence } from "../core/promise.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -18,8 +19,16 @@ function render(state) {
   const { dragon, today, settings, streak } = state;
   showPose(poseFor(dragon));
   $("stage").textContent = dragon.stage === "egg"
-    ? "An egg. Start a focus session to hatch it."
-    : `${dragon.name ?? "Your dragon"} is a ${dragon.stage}.`;
+    ? "An egg. Finish a focus session to hatch it."
+    : `${dragon.name ?? "Your dragon"}, a ${dragon.stage}.`;
+  const p = state.promise;
+  $("name-me").hidden = dragon.stage === "egg" || !!p;
+  $("promise").hidden = !p;
+  if (p) {
+    $("promise-text").textContent = promiseSentence(p);
+    $("promise-why").textContent = p.why ? `"${p.why}"` : "";
+    $("promise-next").textContent = p.next ? `From tomorrow: ${promiseSentence(p.next)}` : "";
+  }
   $("level").textContent = levelFor(dragon.xp);
   const goal = state.promise?.studyMinutes;
   $("studied").textContent = goal ? `${today.studyMinutes}/${goal} min` : `${today.studyMinutes} min`;
@@ -53,6 +62,12 @@ for (const [id, settings] of Object.entries(toSettings)) {
 for (const b of document.querySelectorAll("[data-minutes]")) {
   b.addEventListener("click", async () => {
     render(await chrome.runtime.sendMessage({ type: "focus-start", minutes: Number(b.dataset.minutes) }));
+  });
+}
+for (const id of ["name-me", "promise-open"]) {
+  $(id).addEventListener("click", async () => {
+    await chrome.tabs.create({ url: chrome.runtime.getURL("promise/promise.html") });
+    window.close();
   });
 }
 $("stop").addEventListener("click", async () => render(await chrome.runtime.sendMessage({ type: "focus-stop" })));
