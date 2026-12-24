@@ -26,7 +26,7 @@ So Rakndr doesn't block anything. It asks. When you open Shorts, a dragon you ha
 - Reminders of your promise as system notifications: how yesterday went, an evening nudge if today's study isn't done, and when it gets hungry. Each one at most once.
 - Past your Shorts limit, it quotes your own reason back to you.
 - A pop-out window that floats over everything on your screen, where the browser supports it (Chrome, Edge, Brave; it also worked in my Firefox 162 tests).
-- Friend codes for a small leaderboard with no accounts and no server (planned for right after v1).
+- Friend codes and a weekly leaderboard with friends, with no accounts and no server of mine. It's off until you turn it on.
 
 ## What it won't do
 
@@ -36,7 +36,11 @@ So Rakndr doesn't block anything. It asks. When you open Shorts, a dragon you ha
 
 ## Privacy
 
-There are no accounts and no sign-up. Everything stays in your browser. The only thing that will ever leave it is your leaderboard score, encrypted, and only if you choose to share a friend code.
+There are no accounts and no sign-up. Everything stays in your browser, unless you turn on Friends.
+
+If you do, Rakndr posts a small note to public [Nostr](https://nostr.com) relays every 12 hours: your dragon's name, level and streak, and this week's study minutes, Shorts opens and kept days. Nothing about which sites you visit. The note is signed, so nobody can fake yours, but it is not encrypted: anyone who knows your friend code can read it. Turning Friends off replaces it with a note that says you stopped, and every note expires after 30 days anyway. The relays are run by other people; the list is in `src/background/relays.js`.
+
+Your friend code is the start of a key that was made on your computer and never leaves it.
 
 ## Install
 

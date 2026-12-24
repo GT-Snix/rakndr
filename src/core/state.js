@@ -42,6 +42,8 @@ export function defaultState(now) {
     },
     promise: null,      // { studyMinutes, shortsLimit, why, madeAt, changes, next }
     sent: { evening: null, dayResult: null, hungry: false }, // reminders already shown
+    // Friends and the leaderboard (see friends.js). Off until you turn it on.
+    friends: { on: false, code: null, pubkey: null, list: [], lastSync: null, lastError: null },
     focus: null,        // { startedAt, minutes, endsAt } while a session runs
     vitalsAt: now,      // when hunger, mood and energy were last updated
     today: emptyDay(dayKey(now)),
@@ -66,6 +68,7 @@ export function normalize(saved, now) {
     history: Array.isArray(saved.history) ? saved.history.slice(-HISTORY_CAP) : [],
     streak: { ...base.streak, ...saved.streak },
     sent: { ...base.sent, ...saved.sent },
+    friends: { ...base.friends, ...saved.friends, list: Array.isArray(saved.friends?.list) ? saved.friends.list : [] },
     settings: { ...base.settings, ...saved.settings },
   };
 }

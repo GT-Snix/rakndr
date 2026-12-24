@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rakndr: friends</title>
+  <link rel="stylesheet" href="friends.css">
+</head>
+<body>
+  <main>
+    <header>
+      <canvas id="dragon" width="24" height="24" aria-hidden="true"></canvas>
+      <div>
+        <h1>Friends</h1>
+        <p class="sub">A small leaderboard with no accounts and no server.</p>
+      </div>
+    </header>
+
+    <section id="off" hidden>
+      <h2>Share with friends?</h2>
+      <p>Turn this on and you get a friend code. Friends add each other's codes, and everyone sees a weekly leaderboard.</p>
+      <p><strong>What your friends see:</strong> your dragon's name, level and streak, and this week's study minutes, Shorts opens and kept days. Nothing about which sites you visit. No name, no email, no account.</p>
+      <p><strong>Where it goes:</strong> a small signed note posted to public Nostr relays, refreshed every 12 hours. Anyone who knows your code can read it. Turn sharing off and Rakndr replaces it with a blank note that says you stopped. Every note also expires after 30 days if it isn't refreshed.</p>
+      <button type="button" id="turn-on" class="main">Turn on and get my code</button>
+    </section>
+
+    <section id="on" hidden>
+      <div class="code-box">
+        <p class="label">Your friend code</p>
+        <p id="code" class="code"></p>
+        <button type="button" id="copy">Copy</button>
+        <p class="hint">Send it to a friend who also has Rakndr. They add it here, you add theirs.</p>
+      </div>
+
+      <form id="add" class="add" novalidate>
+        <h2>Add a friend</h2>
+        <div class="add-row">
+          <input id="friend-code" autocomplete="off" spellcheck="false" placeholder="7KQ2M-XD94A" aria-label="Their friend code">
+          <input id="friend-nick" autocomplete="off" maxlength="20" placeholder="What you call them" aria-label="Nickname (optional, only you see it)">
+          <button type="submit">Add</button>
+        </div>
+        <p id="add-error" class="error" role="alert"></p>
+      </form>
+
+      <h2>This week</h2>
+      <table>
+        <thead><tr><th>#</th><th>Who</th><th>Studied</th><th>Kept</th><th>Shorts</th><th>Streak</th><th><span class="sr">Remove</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="hint" hidden>No friends yet. The leaderboard is a lot more fun with two.</p>
+
+      <footer>
+        <p id="sync"></p>
+        <p id="sync-error" class="error" role="alert"></p>
+        <div class="footer-buttons">
+          <button type="button" id="refresh">Refresh now</button>
+          <button type="button" id="turn-off" class="quiet">Stop sharing</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <script type="module" src="friends.js"></script>
+</body>
+</html>

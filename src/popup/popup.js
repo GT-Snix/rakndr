@@ -2,6 +2,8 @@ import { levelFor, shortsLimit } from "../core/state.js";
 import { play, poseFor } from "../art/dragon.js";
 import { focusLeftMs, formatLeft } from "../core/focus.js";
 import { promiseSentence } from "../core/promise.js";
+import { ranking } from "../core/friends.js";
+import { ordinal } from "../core/shorts.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -43,6 +45,14 @@ function render(state) {
   $("shorts").textContent = `${today.shortsOpens}/${shortsLimit(state)}`;
   $("swiped").textContent = today.shortsSwiped;
   $("streak").textContent = `${streak.count} day${streak.count === 1 ? "" : "s"}`;
+  const f = state.friends;
+  if (!f.on) $("friends-rank").textContent = "Friends: off";
+  else if (!f.list.length) $("friends-rank").textContent = "Friends: add your first";
+  else {
+    const ranked = ranking(state, Date.now()).filter((r) => r.stats && !r.stats.off);
+    const place = ranked.findIndex((r) => r.me) + 1;
+    $("friends-rank").textContent = `Friends: ${ordinal(place)} of ${ranked.length} this week`;
+  }
   $("hidden").checked = settings.hidden;
   $("small").checked = settings.size === "small";
   $("roam").checked = settings.mode === "roam";
@@ -64,9 +74,9 @@ for (const b of document.querySelectorAll("[data-minutes]")) {
     render(await chrome.runtime.sendMessage({ type: "focus-start", minutes: Number(b.dataset.minutes) }));
   });
 }
-for (const id of ["name-me", "promise-open"]) {
+for (const [id, page] of [["name-me", "promise"], ["promise-open", "promise"], ["friends", "friends"]]) {
   $(id).addEventListener("click", async () => {
-    await chrome.tabs.create({ url: chrome.runtime.getURL("promise/promise.html") });
+    await chrome.tabs.create({ url: chrome.runtime.getURL(`${page}/${page}.html`) });
     window.close();
   });
 }

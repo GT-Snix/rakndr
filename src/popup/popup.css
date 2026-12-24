@@ -25,3 +25,4 @@ dd { margin: 0; font-weight: 600; text-align: right; }
 .next { font-size: 12px; color: #6b6357; }
 .link { flex: none; padding: 0; border: 0; background: none; color: #a0592a; text-decoration: underline; font-size: 12px; }
 .link:hover { background: none; color: #1d1b18; }
+.friends-row { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 10px; padding-top: 8px; border-top: 1px solid #e6dcc6; color: #6b6357; }

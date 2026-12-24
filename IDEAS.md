@@ -14,7 +14,7 @@ Every blocker I've used failed the moment I turned it off. Rakndr asks "what are
 
 ## Leaderboard without a server
 
-I don't want accounts and I don't want to run a server. The plan is that each install makes a random key, and your friend code is the public half of it. Every 12 hours your stats get encrypted and published to a few public Nostr relays. Friends who have your code fetch and decrypt them. No sign-up, nothing for me to host. People can fake their numbers, but this is for friends, not prize money.
+I don't want accounts and I don't want to run a server. Each install makes a random key, and your friend code is the first part of its public half. Every 12 hours a short signed summary goes to a few public Nostr relays, and friends who have your code fetch it and check the signature. (The first plan said encrypted. In the end it's signed, not encrypted: anyone with your code can read the summary, so it only holds a few weekly numbers and is off until you turn it on.) No sign-up, nothing for me to host. People can fake their numbers by editing their own copy, but this is for friends, not prize money.
 
 ## Getting it onto the screen
 
