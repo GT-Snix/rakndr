@@ -67,4 +67,4 @@ See [ROADMAP.md](ROADMAP.md) for the plan and [IDEAS.md](IDEAS.md) for the loose
 
 GPL-3.0, with one extra term: if you share a copy or a fork, keep the credit to Rakndr by GT-Snix. See [NOTICE](NOTICE).
 
-Built by GT-Snix, with Claude.
+Built by GT-Snix, with Claude. The five creatures were drawn with an AI image generator (GPT), then picked, cleaned up and turned into sprites here; see [docs/ART.md](docs/ART.md).

@@ -6,7 +6,7 @@ Five creatures can hatch from the egg: a dragon, a duckling, a tadpole, a red pa
 
 ## Where they come from
 
-Each one starts as a drawing in [`art/source/`](../art/source/): a big PNG of pixel art. [`scripts/make-cast.mjs`](../scripts/make-cast.mjs) turns them into text, one letter per pixel, and writes [`src/art/cast.js`](../src/art/cast.js). It needs to know three things about each drawing:
+Each one starts as a drawing in [`art/source/`](../art/source/): a big PNG of pixel art. These five were made with an AI image generator (GPT, by OpenAI), which is also why their "pixels" aren't on a clean grid. New drawings by people are very welcome. [`scripts/make-cast.mjs`](../scripts/make-cast.mjs) turns them into text, one letter per pixel, and writes [`src/art/cast.js`](../src/art/cast.js). It needs to know three things about each drawing:
 
 - how many art pixels it is across, so it can find the grid,
 - where the eyes are (boxes of `[x, y, width, height]` in the imported grid) and what colour the eyelids are,
