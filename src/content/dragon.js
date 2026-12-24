@@ -9,9 +9,10 @@ import { STORAGE_KEY } from "../core/store.js";
 import { placeCard, toPixels, toSpot } from "../core/place.js";
 import { pickLine } from "../core/lines.js";
 import { focusLeftMs, formatLeft } from "../core/focus.js";
-import { play, poseFor } from "../art/dragon.js";
+import { facing, play, poseFor } from "../art/pets.js";
+import { nounFor } from "../core/species.js";
 
-const SIZES = { normal: 96, small: 48 }; // whole multiples of 24 keep the pixels crisp
+const SIZES = { normal: 96, small: 48 }; // whole multiples of 48 keep the pixels crisp
 const DOUBLE_CLICK_MS = 260;
 const DRAG_START_PX = 5;
 const WALK_PX_PER_SECOND = 45;
@@ -77,7 +78,7 @@ class Pet {
     const style = el("style");
     style.textContent = CSS;
     this.canvas = el("canvas");
-    this.canvas.width = this.canvas.height = 24;
+    this.canvas.width = this.canvas.height = 48;
     this.timer = el("span", "timer");
     this.timer.hidden = true;
     this.button = el("button", "pet", this.canvas, this.timer);
@@ -209,12 +210,13 @@ class Pet {
     this.hatching = true;
     this.stopAnimation?.();
     this.pose = "hatch";
-    this.stopAnimation = play(this.canvas, "hatch", undefined, {
+    this.poseKey = null;
+    this.stopAnimation = play(this.canvas, "hatch", this.state.dragon.species, {
       once: true,
       done: () => {
         this.hatching = false;
         this.animate();
-        if (!this.state.promise) this.openCard("I'm out! You did that. Will you give me a name?");
+        if (!this.state.promise) this.openCard(`I'm out! A ${nounFor(this.state.dragon)}. You did that. Will you give me a name?`);
       },
     });
   }
@@ -225,10 +227,13 @@ class Pet {
       : this.petting ? (this.isEgg ? "eggPetted" : "petted")
       : this.walking ? "walk"
       : poseFor(this.state.dragon);
-    if (pose === this.pose) return;
+    // The kind matters too: the same pose looks different on a duckling.
+    const key = `${pose}/${this.state.dragon.species}`;
+    if (key === this.poseKey) return;
     this.stopAnimation?.();
     this.pose = pose;
-    this.stopAnimation = pose ? play(this.canvas, pose) : null;
+    this.poseKey = key;
+    this.stopAnimation = pose ? play(this.canvas, pose, this.state.dragon.species) : null;
   }
 
   // --- moving --------------------------------------------------------------
@@ -254,6 +259,12 @@ class Pet {
     this.animate();
   }
 
+  // Turn to look where it's going. Each drawing faces one way; mirror it for the other.
+  face(way) {
+    const flip = way !== facing(this.state.dragon.species);
+    this.canvas.style.transform = flip ? "scaleX(-1)" : "";
+  }
+
   // Wait a few seconds, stroll somewhere along the bottom, repeat.
   planWalk() {
     this.stopWalking();
@@ -262,6 +273,7 @@ class Pet {
       const target = toPixels({ x: Math.random(), y: 1 }, view(), this.size);
       const ms = (Math.abs(target.left - this.at.left) / WALK_PX_PER_SECOND) * 1000;
       this.walking = true;
+      this.face(target.left >= this.at.left ? "right" : "left");
       this.animate();
       this.moveTo(target, ms);
       this.walkTimer = setTimeout(() => {

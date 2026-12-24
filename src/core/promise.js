@@ -2,6 +2,7 @@
 // quote it back to you. Pure functions, so they're tested in Node.
 
 import { dayKey } from "./state.js";
+import { callIt } from "./species.js";
 
 export const NAME_MAX = 20;
 export const WHY_MAX = 140;
@@ -11,7 +12,7 @@ export const EVENING_HOUR = 19; // the "you still owe it some study" reminder co
 // Checks what was typed on the promise page. Returns { value } or { error }.
 export function cleanPromise(input = {}) {
   const name = String(input.name ?? "").trim().replace(/\s+/g, " ");
-  if (!name) return { error: "Give your dragon a name." };
+  if (!name) return { error: "Give it a name." };
   if ([...name].length > NAME_MAX) return { error: `Keep the name to ${NAME_MAX} letters.` };
   const studyMinutes = Math.round(Number(input.studyMinutes));
   if (!(studyMinutes >= 5 && studyMinutes <= 600)) return { error: "Pick how long you'll study each day." };
@@ -64,7 +65,7 @@ export function reminders(state, now) {
   const notes = [];
   const sent = { ...state.sent };
   const { dragon, promise: p, today } = state;
-  const name = dragon.name ?? "Your dragon";
+  const name = callIt(dragon);
 
   // How yesterday went, the first time we see the new day.
   const last = state.history.at(-1);

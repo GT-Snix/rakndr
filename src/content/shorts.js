@@ -8,7 +8,7 @@ import { el } from "./ui.js";
 import { question, shortsId } from "../core/shorts.js";
 import { shortsLimit } from "../core/state.js";
 import { focusLeftMs } from "../core/focus.js";
-import { play, poseFor } from "../art/dragon.js";
+import { play, poseFor } from "../art/pets.js";
 
 const CHECK_MS = 400;          // YouTube changes page without reloading, so look often
 const SAME_VISIT_MS = 60_000;  // back on Shorts within a minute is the same visit
@@ -26,7 +26,7 @@ const SHORTS_CSS = `
   .ask { width: min(380px, 100%); padding: 20px 22px; border: 2px solid #2e2a26; border-radius: 14px;
          background: #faf7f1; color: #1d1b18; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.45);
          font: 14px/1.45 system-ui, sans-serif; }
-  canvas { width: 120px; height: 120px; image-rendering: pixelated; }
+  canvas { width: 144px; height: 144px; image-rendering: pixelated; }
   h2 { margin: 6px 0 4px; font-size: 21px; }
   p { margin: 0 0 16px; color: #4a433b; }
   .choices { display: grid; gap: 8px; }
@@ -61,7 +61,7 @@ export function watchShorts() {
     const count = el("div", "count");
     count.hidden = true;
     const canvas = el("canvas");
-    canvas.width = canvas.height = 24;
+    canvas.width = canvas.height = 48;
     const title = el("h2");
     const detail = el("p");
     const choice = (label, className, onPick) => {
@@ -114,7 +114,7 @@ export function watchShorts() {
     ui.title.textContent = title;
     ui.detail.textContent = detail;
     ui.stopDragon?.();
-    ui.stopDragon = play(ui.canvas, poseFor(state.dragon));
+    ui.stopDragon = play(ui.canvas, poseFor(state.dragon), state.dragon.species);
     ui.veil.hidden = false;
     stopPausing ??= pauseVideos();
     ui.leave.focus();
@@ -135,7 +135,7 @@ export function watchShorts() {
     if (choice === "leave") {
       visit = null;
       await send({ type: "shorts-leave" });
-      sessionStorage.setItem("rakndr-cheer", "1"); // the dragon says well done on the next page
+      sessionStorage.setItem("rakndr-cheer", "1"); // your pet says well done on the next page
       location.assign("/");
       return;
     }

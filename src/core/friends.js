@@ -9,6 +9,7 @@
 
 import { dayKey, levelFor } from "./state.js";
 import { fromHex, sha256, sign, toHex, verify } from "./schnorr.js";
+import { SPECIES_IDS } from "./species.js";
 
 export const KIND = 30078;          // Nostr "app-specific data", replaceable per key + d tag
 export const D_TAG = "rakndr";
@@ -67,6 +68,7 @@ export function summary(state, now) {
     v: 1,
     name: dragon.name ?? null,
     stage: dragon.stage,
+    species: dragon.species ?? null,
     level: levelFor(dragon.xp),
     streak: streak.count,
     best: streak.best,
@@ -125,6 +127,7 @@ export function readSummary(content) {
   return {
     name: typeof raw.name === "string" ? [...raw.name.trim()].slice(0, 20).join("") || null : null,
     stage: ["egg", "hatchling", "young", "adult"].includes(raw.stage) ? raw.stage : "egg",
+    species: SPECIES_IDS.includes(raw.species) ? raw.species : null,
     level: num(raw.level, 999) || 1,
     streak: num(raw.streak, 100000),
     best: num(raw.best, 100000),

@@ -4,7 +4,7 @@ body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding
        font: 15px/1.5 system-ui, sans-serif; color: #1d1b18; background: #f3ede0; }
 main { width: 100%; max-width: 460px; padding: 28px 28px 24px; border: 2px solid #2e2a26; border-radius: 14px;
        background: #faf7f1; box-shadow: 0 10px 30px rgba(46, 42, 38, .15); }
-#dragon { display: block; width: 168px; height: 168px; margin: -8px auto 8px; image-rendering: pixelated; }
+#dragon { display: block; width: 192px; height: 192px; margin: -8px auto 8px; image-rendering: pixelated; }
 h1 { margin: 0 0 8px; font-size: 24px; text-align: center; }
 #intro, #egg p, #done p { color: #4d463d; }
 .field { display: block; margin: 18px 0 0; }

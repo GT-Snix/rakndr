@@ -1,10 +1,10 @@
 # Rakndr
 
-A small dragon that lives in your browser and keeps you honest about YouTube Shorts.
+A small creature that hatches in your browser and keeps you honest about YouTube Shorts.
 
 This is being built in public. Version 1 doesn't exist yet. It's due on December 27, 2026, and this repo shows the progress day by day.
 
-![The egg, the hatching, and the dragon happy, idle, petted, hungry and sad](docs/dragon.gif)
+![The five creatures that can hatch: a dragon, a duckling, a tadpole, a red panda cub and a caterpillar, going through their moods](docs/cast.gif)
 
 ![The dragon on a web page, showing its stats](docs/on-page.png)
 
@@ -12,12 +12,12 @@ This is being built in public. Version 1 doesn't exist yet. It's due on December
 
 I lose hours to Shorts. I've tried blocker extensions, and every one of them failed the same way: I switched it off. A wall is easy to tear down when you're the only one who built it.
 
-So Rakndr doesn't block anything. It asks. When you open Shorts, a dragon you hatched yourself asks what you're there for, counts how many times you've come back today, and reminds you of the promise you made to it. Study time feeds it. Mindless scrolling leaves it hungry. That's the whole idea: guilt, but also motivation, because the dragon grows when you do.
+So Rakndr doesn't block anything. It asks. When you open Shorts, the creature you hatched yourself asks what you're there for, counts how many times you've come back today, and reminds you of the promise you made to it. Study time feeds it. Mindless scrolling leaves it hungry. That's the whole idea: guilt, but also motivation, because it grows when you do.
 
 ## What version 1 will do
 
-- A dragon egg appears when you install it, with nothing to set up. Your first focus session hatches it.
-- When it hatches, you name it and make it a promise, like "two hours of study a day and no more than five Shorts", plus why, in your own words. It remembers. You can change the promise, but the change starts the next day, and the dragon keeps count.
+- An egg appears when you install it, with nothing to set up. Your first focus session hatches it, and the egg decides who comes out: a dragon, a duckling, a tadpole, a red panda cub or a caterpillar.
+- When it hatches, you name it and make it a promise, like "two hours of study a day and no more than five Shorts", plus why, in your own words. It remembers. You can change the promise, but the change starts the next day, and it keeps count.
 - It sits or roams in a corner of whatever page you're on. You can shrink it or hide it.
 - Click it once for its stats: level, hunger (how much you've been slacking), mood, energy, and your streak.
 - Double click it to pet it.
@@ -38,7 +38,7 @@ So Rakndr doesn't block anything. It asks. When you open Shorts, a dragon you ha
 
 There are no accounts and no sign-up. Everything stays in your browser, unless you turn on Friends.
 
-If you do, Rakndr posts a small note to public [Nostr](https://nostr.com) relays every 12 hours: your dragon's name, level and streak, and this week's study minutes, Shorts opens and kept days. Nothing about which sites you visit. The note is signed, so nobody can fake yours, but it is not encrypted: anyone who knows your friend code can read it. Turning Friends off replaces it with a note that says you stopped, and every note expires after 30 days anyway. The relays are run by other people; the list is in `src/background/relays.js`.
+If you do, Rakndr posts a small note to public [Nostr](https://nostr.com) relays every 12 hours: your pet's name, what kind it is, its level and streak, and this week's study minutes, Shorts opens and kept days. Nothing about which sites you visit. The note is signed, so nobody can fake yours, but it is not encrypted: anyone who knows your friend code can read it. Turning Friends off replaces it with a note that says you stopped, and every note expires after 30 days anyway. The relays are run by other people; the list is in `src/background/relays.js`.
 
 Your friend code is the start of a key that was made on your computer and never leaves it.
 
@@ -52,7 +52,7 @@ You need Node 22 or newer. There are no other dependencies.
 
 ```
 npm test          # run the tests
-npm run sheet     # redraws docs/dragon-sheet.png from the pixel art
+npm run sheet     # redraws docs/sheet-*.png from the pixel art
 npm run build     # builds dist/chrome and dist/firefox, plus a zip of each
 ```
 
@@ -61,7 +61,7 @@ Firefox: open `about:debugging`, click This Firefox, then Load Temporary Add-on,
 
 ## Progress
 
-See [ROADMAP.md](ROADMAP.md) for the plan and [IDEAS.md](IDEAS.md) for the loose notes. Want to draw? [docs/ART.md](docs/ART.md) explains how the dragon is made. Want to write? The things it says are in [src/core/lines.js](src/core/lines.js).
+See [ROADMAP.md](ROADMAP.md) for the plan and [IDEAS.md](IDEAS.md) for the loose notes. Want to draw? [docs/ART.md](docs/ART.md) explains how the creatures are made. Want to write? The things it says are in [src/core/lines.js](src/core/lines.js).
 
 ## License
 

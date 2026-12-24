@@ -2,6 +2,7 @@
 // Study feeds it. Time without study makes it hungry and tired.
 
 import { clamp100, levelFor } from "./state.js";
+import { pickSpecies } from "./species.js";
 
 export const FOCUS_LENGTHS = [15, 25, 50];
 const MIN_MINUTES = 5, MAX_MINUTES = 180;
@@ -24,7 +25,7 @@ export function focusLeftMs(state, now) {
 
 // Finish the session: in full if its time is up, otherwise as stopped early.
 // Returns { state, result } where result says what happened, or null.
-export function finishFocus(state, now, { early = false } = {}) {
+export function finishFocus(state, now, { early = false, random = Math.random } = {}) {
   const focus = state.focus;
   if (!focus) return { state, result: null };
   const complete = now >= focus.endsAt;
@@ -33,11 +34,11 @@ export function finishFocus(state, now, { early = false } = {}) {
   const minutes = complete ? focus.minutes : Math.floor((now - focus.startedAt) / 60_000);
   const xp = minutes + (complete ? 10 : 0);
   const before = levelFor(state.dragon.xp);
-  // The first session you finish hatches the egg.
+  // The first session you finish hatches the egg, and the egg decides who's inside.
   const hatched = complete && state.dragon.stage === "egg";
   const dragon = {
     ...state.dragon,
-    ...(hatched ? { stage: "hatchling", hatchedAt: now } : {}),
+    ...(hatched ? { stage: "hatchling", hatchedAt: now, species: pickSpecies(random) } : {}),
     xp: state.dragon.xp + xp,
     hunger: clamp100(state.dragon.hunger - minutes * 0.8),
     energy: clamp100(state.dragon.energy + minutes),

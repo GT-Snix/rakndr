@@ -1,28 +1,49 @@
-# Drawing the dragon
+# Drawing the creatures
 
-All the art is in [`src/art/dragon.js`](../src/art/dragon.js) as plain text. One letter is one pixel, and every finished frame is 24x24. You don't need an art program.
+Five creatures can hatch from the egg: a dragon, a duckling, a tadpole, a red panda cub and a caterpillar.
 
-![Every pose](dragon-sheet.png)
+![All five](cast.png)
 
-Rows, top to bottom: egg, petted egg, hatching, hatch (played once, the moment it hatches, ending in a shell hat), idle, walking, happy, sad, hungry, petted.
+## Where they come from
 
-## How a frame is put together
+Each one starts as a drawing in [`art/source/`](../art/source/): a big PNG of pixel art. [`scripts/make-cast.mjs`](../scripts/make-cast.mjs) turns them into text, one letter per pixel, and writes [`src/art/cast.js`](../src/art/cast.js). It needs to know three things about each drawing:
 
-The dragon is stacked in layers: tail, wings, body, head, then a face. The head, body and wings are drawn as a left half and mirrored. A mood is mostly a different face on the same dragon, so fixing the head fixes every mood.
-
-A pose is a list of frames, each with how long it stays on screen in milliseconds. Poses loop.
-
-## Making a skin
-
-A skin is just a new set of colours. Copy `moss` in `PALETTES`, give it a name, and change the hex values. Keep the outline dark so the dragon shows up on both light and dark pages.
-
-There's no skin picker yet. That comes after v1, but you can send skins now.
-
-## Checking your work
+- how many art pixels it is across, so it can find the grid,
+- where the eyes are (boxes of `[x, y, width, height]` in the imported grid) and what colour the eyelids are,
+- which way it faces, so it can be mirrored when it walks the other way.
 
 ```
-npm run sheet     # redraws docs/dragon-sheet.png
-npm test          # checks frame sizes and that every letter has a colour
+node scripts/make-cast.mjs   # after changing a drawing or those settings
 ```
 
-Please send only art you made yourself. No characters from games, films or shows.
+Big "pixel art" images are often not on a perfect grid, so look at the result before you commit it.
+
+## Moods
+
+Every creature has one drawing. The moods are made from it in [`src/art/pets.js`](../src/art/pets.js):
+
+- idle: breathes (bobs a pixel) and blinks
+- happy: eyes become little arcs, and it hops
+- sad: eyelids droop and a tear falls
+- hungry: eyelids droop, it fidgets and sweats
+- petted: happy eyes and a heart
+- walking: a bouncy step, mirrored to face where it goes
+
+So fixing the eye boxes fixes every mood at once.
+
+![Every pose of the dragon](sheet-dragon.png)
+
+Rows, top to bottom: egg, petted egg, hatch (played once, the moment it hatches), idle, walking, happy, sad, hungry, petted. There's a sheet for each creature in this folder.
+
+## The egg
+
+The egg is still drawn by hand as text, in `EGG` in `src/art/pets.js`, at 24x24 and shown twice as big. The toolbar icons are made from it (`npm run icons`).
+
+## Adding a creature
+
+1. Put the drawing in `art/source/<name>.png`, with a transparent background.
+2. Add it to `CAST` in `scripts/make-cast.mjs` and run it.
+3. Add it to `SPECIES_INFO` in `src/core/species.js` (what to call it, and a name to suggest), and a couple of lines in `SPECIES_LINES` in `src/core/lines.js`.
+4. `npm run sheet` and `npm test`.
+
+Please send only art you have the right to share. No characters from games, films or shows.

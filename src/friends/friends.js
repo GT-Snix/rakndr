@@ -1,7 +1,8 @@
 // The friends page: turn sharing on, your code, add friends, the leaderboard.
 
 import { ranking } from "../core/friends.js";
-import { play, poseFor } from "../art/dragon.js";
+import { play, poseFor } from "../art/pets.js";
+import { SPECIES_INFO, callIt } from "../core/species.js";
 
 const $ = (id) => document.getElementById(id);
 const send = (message) => chrome.runtime.sendMessage(message);
@@ -20,8 +21,8 @@ let current, pose, stopDragon;
 function render(state) {
   if (!state || state.error) return;
   current = state;
-  const next = poseFor(state.dragon);
-  if (next !== pose) { stopDragon?.(); pose = next; stopDragon = play($("dragon"), pose); }
+  const next = `${poseFor(state.dragon)}/${state.dragon.species}`;
+  if (next !== pose) { stopDragon?.(); pose = next; stopDragon = play($("dragon"), poseFor(state.dragon), state.dragon.species); }
   const f = state.friends;
   $("off").hidden = f.on;
   $("on").hidden = !f.on;
@@ -33,8 +34,11 @@ function render(state) {
   $("rows").replaceChildren(...rows.map((r) => {
     const s = r.stats;
     const who = el("td", "who", el("b", "", r.label));
-    if (r.me) who.append(el("span", "", `${state.dragon.name ?? "Your dragon"}, level ${s.level}`));
-    else if (s && !s.off) who.append(el("span", "", `${s.name ?? (s.stage === "egg" ? "An egg" : "Their dragon")}, level ${s.level} · ${ago(r.updatedAt)}`));
+    if (r.me) who.append(el("span", "", `${callIt(state.dragon)}, level ${s.level}`));
+    else if (s && !s.off) {
+      const noun = s.stage === "egg" ? "an egg" : SPECIES_INFO[s.species]?.noun ?? "pet";
+      who.append(el("span", "", `${s.name ? `${s.name}, ${noun}` : noun[0].toUpperCase() + noun.slice(1)}, level ${s.level} · ${ago(r.updatedAt)}`));
+    }
     const remove = el("td");
     if (!r.me) {
       const x = el("button", "x", "×");

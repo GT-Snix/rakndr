@@ -4,6 +4,7 @@
 import { leftShorts, pet, shortsOpened, shortsSwiped } from "../core/state.js";
 import { finishFocus, passTime, startFocus } from "../core/focus.js";
 import { makePromise, reminders } from "../core/promise.js";
+import { callIt, nounFor } from "../core/species.js";
 import { load, save, update } from "../core/store.js";
 import {
   D_TAG, KIND, SYNC_EVERY_MINUTES, addFriend, applyEvents, codeFor, removeFriend, summaryEvent,
@@ -45,7 +46,7 @@ async function tick() {
     notes = due.notes;
     return due.state;
   });
-  if (result) notifyFinished(result);
+  if (result) notifyFinished(result, (await load()).dragon);
   for (const n of notes) notify(n.title, n.message, n.id);
 }
 
@@ -57,7 +58,7 @@ async function stopFocus() {
     return done.state;
   });
   await chrome.alarms.clear(FOCUS);
-  if (result?.levelUp) notify("Level up", `Your dragon reached level ${result.levelUp}.`);
+  if (result?.levelUp) notify("Level up", `${callIt(state.dragon)} reached level ${result.levelUp}.`);
   return state;
 }
 
@@ -67,15 +68,16 @@ async function beginFocus(minutes) {
   return state;
 }
 
-function notifyFinished({ minutes, xp, levelUp, hatched }) {
+function notifyFinished({ minutes, xp, levelUp, hatched }, pet) {
   if (hatched) {
     // The big moment: open the page where you name it and make your promise.
-    notify("Your egg hatched", `${minutes} minutes of focus did it. Come and give your dragon a name.`, "rakndr-hatched");
+    notify("Your egg hatched", `${minutes} minutes of focus did it. It's a ${nounFor(pet)}! Come and give it a name.`, "rakndr-hatched");
     openPromise();
     return;
   }
-  const more = levelUp ? ` Your dragon reached level ${levelUp}!` : "";
-  notify("Focus session done", `${minutes} minutes, +${xp} XP. Your dragon ate well.${more}`);
+  const who = callIt(pet);
+  const more = levelUp ? ` ${who} reached level ${levelUp}!` : "";
+  notify("Focus session done", `${minutes} minutes, +${xp} XP. ${who} ate well.${more}`);
 }
 
 const PROMISE_PAGE = "promise/promise.html";

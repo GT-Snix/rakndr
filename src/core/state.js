@@ -30,6 +30,7 @@ export function defaultState(now) {
     lastSeenAt: now,
     dragon: {
       stage: "egg",     // "egg" | "hatchling" | "young" | "adult"
+      species: null,    // who hatched: see species.js. Picked at random.
       name: null,
       hatchedAt: null,
       xp: 0,
@@ -55,6 +56,9 @@ export function defaultState(now) {
 
 const HISTORY_CAP = 120;
 
+// Anything that hatched before there was more than one kind is a dragon.
+const withSpecies = (d) => (d.stage !== "egg" && !d.species ? { ...d, species: "dragon" } : d);
+
 // Fill in anything missing from an older or partial saved state.
 export function normalize(saved, now) {
   const base = defaultState(now);
@@ -63,7 +67,7 @@ export function normalize(saved, now) {
     ...base,
     ...saved,
     version: STATE_VERSION,
-    dragon: { ...base.dragon, ...saved.dragon },
+    dragon: withSpecies({ ...base.dragon, ...saved.dragon }),
     today: { ...base.today, ...saved.today },
     history: Array.isArray(saved.history) ? saved.history.slice(-HISTORY_CAP) : [],
     streak: { ...base.streak, ...saved.streak },

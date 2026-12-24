@@ -1,5 +1,6 @@
 import { levelFor, shortsLimit } from "../core/state.js";
-import { play, poseFor } from "../art/dragon.js";
+import { play, poseFor } from "../art/pets.js";
+import { aNoun } from "../core/species.js";
 import { focusLeftMs, formatLeft } from "../core/focus.js";
 import { promiseSentence } from "../core/promise.js";
 import { ranking } from "../core/friends.js";
@@ -9,10 +10,11 @@ const $ = (id) => document.getElementById(id);
 
 let pose, stop;
 function showPose(next) {
+  next = `${next}/${current?.dragon.species}`;
   if (next === pose) return;
   stop?.();
   pose = next;
-  stop = play($("dragon"), pose);
+  stop = play($("dragon"), pose.split("/")[0], current?.dragon.species);
 }
 
 let current, clock;
@@ -22,7 +24,7 @@ function render(state) {
   showPose(poseFor(dragon));
   $("stage").textContent = dragon.stage === "egg"
     ? "An egg. Finish a focus session to hatch it."
-    : `${dragon.name ?? "Your dragon"}, a ${dragon.stage}.`;
+    : dragon.name ? `${dragon.name}, ${aNoun(dragon)}.` : `${aNoun(dragon)[0].toUpperCase()}${aNoun(dragon).slice(1)}. It needs a name.`;
   const p = state.promise;
   $("name-me").hidden = dragon.stage === "egg" || !!p;
   $("promise").hidden = !p;

@@ -4,7 +4,8 @@
 // the tab that opened it closes or leaves the page.
 
 import { el } from "./ui.js";
-import { play, poseFor } from "../art/dragon.js";
+import { play, poseFor } from "../art/pets.js";
+import { callIt } from "../core/species.js";
 import { focusLeftMs, formatLeft } from "../core/focus.js";
 import { pickLine } from "../core/lines.js";
 
@@ -14,7 +15,7 @@ const POPOUT_CSS = `
   body { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
          padding: 10px; background: #faf7f1; color: #1d1b18; font: 13px/1.35 system-ui, sans-serif; text-align: center;
          user-select: none; -webkit-user-select: none; }
-  canvas { width: 120px; height: 120px; image-rendering: pixelated; cursor: pointer; }
+  canvas { width: 144px; height: 144px; image-rendering: pixelated; cursor: pointer; }
   .who { margin: 0; font-weight: 700; font-size: 14px; }
   .say { margin: 0; min-height: 2.7em; color: #4d463d; }
   .clock { margin: 0; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -28,7 +29,7 @@ export const canPopOut = () => "documentPictureInPicture" in window;
 
 // Opens the window. Must be called from a click. Returns { update, close }.
 export async function popOut(state, { send, onClose }) {
-  const win = await window.documentPictureInPicture.requestWindow({ width: 230, height: 270 });
+  const win = await window.documentPictureInPicture.requestWindow({ width: 240, height: 300 });
   const doc = win.document;
   // A constructed sheet, so the page's content security policy can't block it.
   const sheet = new win.CSSStyleSheet();
@@ -37,7 +38,7 @@ export async function popOut(state, { send, onClose }) {
   doc.title = "Rakndr";
 
   const canvas = el("canvas");
-  canvas.width = canvas.height = 24;
+  canvas.width = canvas.height = 48;
   canvas.title = "Double click to pet";
   const who = el("p", "who");
   const say = el("p", "say");
@@ -48,13 +49,15 @@ export async function popOut(state, { send, onClose }) {
   stopFocus.addEventListener("click", () => send({ type: "focus-stop" }));
   doc.body.append(canvas, who, say, clock, focus, stopFocus);
 
-  let current, pose, stopAnimation, petting, petTimer, ticker;
+  let current, pose, shownKey, stopAnimation, petting, petTimer, ticker;
   const animate = () => {
     const next = petting ? (current.dragon.stage === "egg" ? "eggPetted" : "petted") : poseFor(current.dragon);
-    if (next === pose) return;
+    const key = `${next}/${current.dragon.species}`;
+    if (key === shownKey) return;
     stopAnimation?.();
     pose = next;
-    stopAnimation = play(canvas, pose);
+    shownKey = key;
+    stopAnimation = play(canvas, pose, current.dragon.species);
   };
   canvas.addEventListener("click", () => { say.textContent = pickLine(poseFor(current.dragon), current); });
   canvas.addEventListener("dblclick", () => {
@@ -69,7 +72,7 @@ export async function popOut(state, { send, onClose }) {
   function update(state) {
     current = state;
     animate();
-    who.textContent = state.dragon.name ?? (state.dragon.stage === "egg" ? "Your egg" : "Your dragon");
+    who.textContent = callIt(state.dragon);
     if (!say.textContent) say.textContent = pickLine(poseFor(state.dragon), state);
     focus.hidden = !!state.focus;
     stopFocus.hidden = clock.hidden = !state.focus;

@@ -27,8 +27,18 @@ export const LINES = {
     "Shorts don't taste like anything.",
     "A little focus would fill me right up.",
   ],
-  petted: ["Hehe.", "Again!", "Right there, behind the horn."],
+  petted: ["Hehe.", "Again!", "Right there. Yes. There."],
   eggPetted: ["The egg feels warmer.", "It wobbled! It knows you're here."],
+};
+
+// Each kind has a few lines of its own, said when it's just sitting there.
+// They're all a bit deadpan, like the drawings.
+export const SPECIES_LINES = {
+  dragon: ["I'm not grumpy. This is my face.", "Dragons hoard gold. I hoard study minutes."],
+  duckling: ["Quack. That's all I've got.", "I'm not judging you. My eyes just look like this."],
+  tadpole: ["One day I'll have legs. One day you'll finish this.", "I swim in circles. You scroll in circles."],
+  redpanda: ["I'm not plotting anything. Just study.", "If you open Shorts, I'm knocking something off the desk."],
+  caterpillar: ["Slow is still moving.", "I'm going to be a butterfly. What are you going to be?"],
 };
 
 // Extra lines that only make sense in some situations.
@@ -40,6 +50,7 @@ const EXTRAS = [
 export function pickLine(pose, state, random = Math.random) {
   const petting = pose === "petted" || pose === "eggPetted";
   const extras = petting ? [] : EXTRAS.filter((e) => e.when(state)).map((e) => e.line);
+  if (pose === "idle") extras.push(...(SPECIES_LINES[state.dragon?.species] ?? []));
   const lines = [...LINES[pose], ...extras];
   const opens = state.today.shortsOpens;
   return lines[Math.floor(random() * lines.length)]

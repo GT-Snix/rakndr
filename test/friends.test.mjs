@@ -45,7 +45,7 @@ test("the week adds up the last seven days", () => {
 test("what friends see is only the summary", () => {
   const { state } = person("Ember", 40);
   const sum = summary(state, now);
-  assert.deepEqual(Object.keys(sum).sort(), ["best", "level", "name", "stage", "streak", "v", "week"]);
+  assert.deepEqual(Object.keys(sum).sort(), ["best", "level", "name", "species", "stage", "streak", "v", "week"]);
   assert.equal(sum.week.study, 40);
 });
 

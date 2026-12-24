@@ -2,7 +2,8 @@
 // Opened when the egg hatches, from the popup, or from the dragon's card.
 
 import { NAME_MAX, STUDY_CHOICES, WHY_MAX, promiseSentence } from "../core/promise.js";
-import { play, poseFor } from "../art/dragon.js";
+import { play, poseFor } from "../art/pets.js";
+import { SPECIES_INFO, aNoun, callIt } from "../core/species.js";
 
 const $ = (id) => document.getElementById(id);
 const send = (message) => chrome.runtime.sendMessage(message);
@@ -10,7 +11,7 @@ const send = (message) => chrome.runtime.sendMessage(message);
 let stopDragon;
 function showDragon(pose, options) {
   stopDragon?.();
-  stopDragon = play($("dragon"), pose, undefined, options);
+  stopDragon = play($("dragon"), pose, current?.dragon.species, options);
 }
 
 function fillChoices(selected) {
@@ -24,11 +25,13 @@ function showForm(state) {
   $("form").hidden = false;
   $("done").hidden = true;
   $("name").value = dragon.name ?? "";
+  $("name").placeholder = SPECIES_INFO[dragon.species]?.suggest ?? "Kajal";
+  if (!promise) $("title").textContent = `It hatched. It's ${aNoun(dragon)}.`;
   fillChoices(terms?.studyMinutes ?? 30);
   $("shorts").value = terms?.shortsLimit ?? state.settings.shortsLimit;
   $("why").value = terms?.why ?? "";
   if (promise) {
-    const name = dragon.name ?? "your dragon";
+    const name = dragon.name ?? callIt(dragon).toLowerCase();
     $("title").textContent = `Your promise to ${name}`;
     $("intro").textContent = "You can change it. That's allowed; people's lives change.";
     $("change-note").hidden = false;

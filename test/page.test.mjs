@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { MARGIN, placeCard, toPixels, toSpot } from "../src/core/place.js";
 import { LINES, pickLine } from "../src/core/lines.js";
-import { POSES, poseFor } from "../src/art/dragon.js";
+import { posesFor, poseFor } from "../src/art/pets.js";
+const POSES = posesFor("dragon");
 import { PET_COOLDOWN_MS, defaultState, normalize, pet } from "../src/core/state.js";
 import { bundle } from "../scripts/bundle.mjs";
 
