@@ -44,6 +44,7 @@ function render(state) {
   }
   $("shorts").textContent = `${today.shortsOpens}/${shortsLimit(state)}`;
   $("swiped").textContent = today.shortsSwiped;
+  $("shorts-left").textContent = today.shortsLeft ?? 0;
   $("streak").textContent = `${streak.count} day${streak.count === 1 ? "" : "s"}`;
   const f = state.friends;
   if (!f.on) $("friends-rank").textContent = "Friends: off";

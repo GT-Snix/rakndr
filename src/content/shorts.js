@@ -39,11 +39,13 @@ const SHORTS_CSS = `
 `;
 
 export function watchShorts() {
-  let visit = null;    // { seen: Set of ids, allowed: null | "one" | timestamp, leftAt }
+  // No polling on unrelated sites. YouTube itself uses in-page navigation.
+  if (!/^(?:(?:www|m)\.)?youtube\.com$/.test(location.hostname)) return;
+  let visit = null;
   let lastId;
   let ui = null;
   let stopPausing = null;
-  let fiveTimer = null;
+  let revision = 0;
 
   const send = (message) => chrome.runtime.sendMessage(message).catch(() => null);
 
@@ -100,9 +102,7 @@ export function watchShorts() {
     return () => clearInterval(timer);
   }
 
-  async function ask(why, state) {
-    state ??= await send({ type: "get-state" });
-    if (!state || state.error || !shortsId(location.href)) return;
+  function ask(why, state) {
     ui ??= build();
     const { title, detail } = question(why, {
       opens: state.today.shortsOpens,
@@ -130,6 +130,7 @@ export function watchShorts() {
   }
 
   async function answer(choice) {
+    revision++;
     close();
     if (choice === "leave") {
       visit = null;
@@ -138,16 +139,9 @@ export function watchShorts() {
       location.assign("/");
       return;
     }
-    if (choice === "one") {
-      visit.allowed = "one";
-    } else {
-      visit.allowed = Date.now() + FIVE_MINUTES_MS;
-      clearTimeout(fiveTimer);
-      fiveTimer = setTimeout(() => {
-        if (visit && shortsId(location.href)) ask("time-up");
-        else if (visit) visit.allowed = null;
-      }, FIVE_MINUTES_MS);
-    }
+    visit.pending = null;
+    visit.one = choice === "one" ? lastId : null;
+    visit.until = choice === "five" ? Date.now() + FIVE_MINUTES_MS : null;
     document.querySelector("video")?.play().catch(() => {});
   }
 
@@ -161,37 +155,54 @@ export function watchShorts() {
 
   async function check() {
     const id = shortsId(location.href);
-    if (id === lastId) return;
-    lastId = id;
-
+    const now = Date.now();
     if (!id) {
-      if (visit) visit.leftAt = Date.now();
-      close();
-      if (ui) ui.count.hidden = true;
+      if (lastId !== null && visit) {
+        revision++;
+        visit.leftAt = now;
+        close();
+        if (ui) ui.count.hidden = true;
+      }
+      lastId = null;
       return;
     }
-
-    if (!visit || (visit.leftAt && Date.now() - visit.leftAt > SAME_VISIT_MS)) {
-      clearTimeout(fiveTimer);
-      visit = { seen: new Set([id]), allowed: null, leftAt: null };
-      const state = await send({ type: "shorts-open" });
-      ui ??= build();
-      showCount(state);
-      ask("open", state);
-      return;
+    // A hidden tab can preload Shorts. Count only once the page is visible.
+    if (document.hidden) return;
+    const expired = visit?.until != null && now >= visit.until;
+    if (id === lastId && !expired) return;
+    lastId = id;
+    const current = ++revision;
+    let type = "get-state";
+    if (!visit || (visit.leftAt != null && now - visit.leftAt > SAME_VISIT_MS)) {
+      visit = { seen: new Set([id]), pending: "open", one: null, until: null, leftAt: null };
+      type = "shorts-open";
+    } else {
+      visit.leftAt = null;
+      // Deduplicate the counter, never the user's choice.
+      if (!visit.seen.has(id)) {
+        visit.seen.add(id);
+        type = "shorts-swipe";
+      }
+      if (visit.one && visit.one !== id) {
+        visit.one = null;
+        visit.pending = "one-done";
+      } else if (expired) {
+        visit.until = null;
+        visit.pending = "time-up";
+      }
     }
 
-    visit.leftAt = null;
-    if (visit.seen.has(id)) return showCount(await send({ type: "get-state" }));
-    visit.seen.add(id);
-    const state = await send({ type: "shorts-swipe" });
+    const state = await send({ type });
+    // Navigation or an answer may have superseded this request.
+    if (current !== revision) return;
+    if (document.hidden || shortsId(location.href) !== id) {
+      lastId = undefined;
+      return;
+    }
+    if (!state || state.error) return;
+    ui ??= build();
     showCount(state);
-    if (visit.allowed === "one") {
-      visit.allowed = null;
-      ask("one-done", state);
-    } else if (typeof visit.allowed === "number" && Date.now() > visit.allowed) {
-      ask("time-up", state);
-    }
+    if (visit.pending) ask(visit.pending, state);
   }
 
   setInterval(() => { check(); }, CHECK_MS);
