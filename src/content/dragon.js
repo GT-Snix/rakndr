@@ -11,6 +11,7 @@ import { pickLine } from "../core/lines.js";
 import { focusLeftMs, formatLeft } from "../core/focus.js";
 import { facing, play, poseFor } from "../art/pets.js";
 import { nounFor } from "../core/species.js";
+import { isQuiet } from "../core/settings.js";
 
 const SIZES = { normal: 96, small: 48 }; // whole multiples of 48 keep the pixels crisp
 const DOUBLE_CLICK_MS = 260;
@@ -449,7 +450,7 @@ let onPage = null; // the dragon on this page, if it isn't hidden
 
 function show(state) {
   if (!state || state.error) return;
-  if (state.settings.hidden) onPage?.remove();
+  if (state.settings.hidden || isQuiet(location.hostname, state.settings.quietSites)) onPage?.remove();
   else if (onPage) onPage.setState(state);
   else onPage = new Pet(state);
 }

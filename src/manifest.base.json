@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Rakndr",
-  "version": "0.7.1",
-  "description": "A small dragon that lives in your browser and keeps you honest about YouTube Shorts.",
+  "version": "0.8.0",
+  "description": "A small creature that hatches in your browser and keeps you honest about YouTube Shorts.",
   "homepage_url": "https://github.com/GT-Snix/rakndr",
   "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": ["<all_urls>"],
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -18,6 +19,10 @@
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"
     }
+  },
+  "options_ui": {
+    "page": "settings/settings.html",
+    "open_in_tab": true
   },
   "content_scripts": [
     {

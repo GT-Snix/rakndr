@@ -1,0 +1,32 @@
+@import "../promise/promise.css";
+
+body { place-items: start center; }
+main { max-width: 560px; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+header h1 { text-align: left; margin: 0; }
+header p { margin: 0; }
+#dragon { width: 96px; height: 96px; margin: 0; flex: none; }
+section { margin: 0; padding: 16px 0; border-top: 1px solid #e6dcc6; }
+h2 { margin: 0 0 10px; font-size: 17px; }
+.row { display: flex; gap: 8px; align-items: center; margin: 6px 0; cursor: pointer; }
+.row input[type="number"] { width: 4.2em; padding: 3px 6px; font-weight: 700; }
+.choice { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 8px 12px; }
+.choice label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+textarea { font-family: ui-monospace, monospace; font-size: 14px; }
+.field { margin-top: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 0; }
+button.small { display: inline-block; width: auto; margin: 0; padding: 6px 14px; border-width: 1px; border-color: #cbb184;
+               background: #fff; font-size: 14px; font-weight: 600; }
+button.small:hover { background: #f0e2bf; }
+button.danger { border-color: #c9827d; color: #8e3833; }
+button.danger:hover, button.danger.armed { background: #a8443f; border-color: #a8443f; color: #fff; }
+button.link { display: inline; width: auto; margin: 0; padding: 0; border: 0; background: none; color: #a0592a;
+              text-decoration: underline; font-size: 14px; font-weight: 600; }
+button.link:hover { background: none; color: #1d1b18; }
+.said { font-size: 13px; color: #4f7a3a; font-weight: 600; }
+.warn { margin: 10px 0; padding: 12px 14px; border: 2px solid #a8443f; border-radius: 8px; background: #fbeeea; }
+.warn button { margin-top: 10px; }
+footer { padding-top: 14px; border-top: 1px solid #e6dcc6; font-size: 13px; color: #6b6357; }
+footer p { margin: 2px 0; }
+footer a { color: #a0592a; }
+#erase-said { color: #a8443f; }

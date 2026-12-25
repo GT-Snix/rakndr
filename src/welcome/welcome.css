@@ -1,0 +1,14 @@
+@import "../promise/promise.css";
+
+.lead { color: #4d463d; text-align: center; font-size: 16px; }
+.how { margin: 20px 0; padding-left: 1.3em; }
+.how li { margin: 0 0 10px; color: #4d463d; }
+.how strong { color: #1d1b18; }
+.center { text-align: center; }
+.small { margin: 18px 0 0; font-size: 13px; color: #6b6357; text-align: center; }
+button.link { display: inline; width: auto; margin: 0; padding: 0; border: 0; background: none; color: #a0592a;
+              text-decoration: underline; font: inherit; font-weight: 600; }
+button.link:hover { background: none; color: #1d1b18; }
+.warn { margin: 14px 0; padding: 12px 14px; border: 2px solid #a8443f; border-radius: 8px; background: #fbeeea; }
+.warn p { margin: 0; }
+#dragon { margin-top: -48px; } /* the egg sits low in its frame */

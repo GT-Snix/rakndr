@@ -12,7 +12,7 @@ Version 1 is due on December 27, 2026. I'll tick things off here as they land.
 - [x] Day 6: hatching and the promise, notifications, pop-out window
 - [x] Day 7: friend codes and a leaderboard over Nostr relays, refreshed every 12 hours
 - [x] Between 7 and 8: new art. The egg now hatches one of five creatures at random. Shorts counting fixes.
-- [ ] Day 8: settings page, first run, bug fixing in both browsers
+- [x] Day 8: settings page, first run, bug fixing in both browsers
 - [ ] Day 9: README with GIFs, contributing guide, issue templates, privacy page
 - [ ] Day 10: v1.0.0 release
 

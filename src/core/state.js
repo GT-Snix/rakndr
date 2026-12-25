@@ -10,6 +10,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   spot: Object.freeze({ x: 1, y: 1 }), // 0..1 across and down the window; 1,1 is bottom right
   shortsLimit: 5,       // Shorts opens allowed per day
   notifications: true,
+  quietSites: Object.freeze([]), // hosts where the pet stays off the page
 });
 
 // Local calendar date, e.g. "2026-12-17". Days roll over at local midnight.

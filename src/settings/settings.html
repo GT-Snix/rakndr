@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rakndr: settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main>
+    <header>
+      <canvas id="dragon" width="48" height="48" aria-hidden="true"></canvas>
+      <div>
+        <h1>Settings</h1>
+        <p id="who" class="hint">Loading…</p>
+      </div>
+    </header>
+
+    <section id="access" class="warn" hidden>
+      <h2>It can't see your pages</h2>
+      <p>Site access for Rakndr is switched off, so the pet won't show up and the Shorts question won't appear.</p>
+      <button type="button" id="access-fix">Let it on my pages</button>
+    </section>
+
+    <section>
+      <h2>On your pages</h2>
+      <label class="row"><input type="checkbox" id="show"> Show it on pages</label>
+      <fieldset class="choice">
+        <legend>Size</legend>
+        <label><input type="radio" name="size" value="normal"> Normal</label>
+        <label><input type="radio" name="size" value="small"> Small</label>
+      </fieldset>
+      <fieldset class="choice">
+        <legend>Once hatched</legend>
+        <label><input type="radio" name="mode" value="sit"> Sit in its corner</label>
+        <label><input type="radio" name="mode" value="roam"> Walk around</label>
+      </fieldset>
+      <label class="field" for="quiet">
+        <span>Quiet sites <em>It stays off these. One per line, like docs.google.com. The Shorts question still works everywhere.</em></span>
+      </label>
+      <textarea id="quiet" rows="4" spellcheck="false" placeholder="meet.google.com&#10;docs.google.com"></textarea>
+      <p class="actions"><button type="button" id="quiet-save" class="small">Save quiet sites</button> <span id="quiet-said" class="said" role="status"></span></p>
+    </section>
+
+    <section>
+      <h2>YouTube Shorts</h2>
+      <div id="limit-free">
+        <label class="row">Ask harder after <input id="limit" type="number" min="0" max="50" inputmode="numeric"> opens a day</label>
+        <p class="hint">Once it hatches, your promise sets this instead.</p>
+      </div>
+      <div id="limit-promise" hidden>
+        <p id="limit-text"></p>
+        <button type="button" id="open-promise" class="link">See or change your promise</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Reminders</h2>
+      <label class="row"><input type="checkbox" id="notifications"> Send notifications (focus done, evening reminder, hungry)</label>
+    </section>
+
+    <section>
+      <h2>Friends</h2>
+      <p id="friends-text" class="hint"></p>
+      <button type="button" id="open-friends" class="link">Open Friends</button>
+    </section>
+
+    <section>
+      <h2>Your data</h2>
+      <p class="hint">Everything lives in this browser. Nothing is sent anywhere unless you turn on Friends.</p>
+      <p class="actions">
+        <button type="button" id="download" class="small">Download my data</button>
+        <button type="button" id="erase" class="small danger">Erase everything</button>
+      </p>
+      <p id="erase-said" class="said" role="status"></p>
+    </section>
+
+    <footer>
+      <p><strong>Rakndr <span id="version"></span></strong> by GT-Snix. Free software under the GPL-3.0.</p>
+      <p>Built with Claude. The creatures were drawn with an AI image generator (GPT).</p>
+      <p><a href="https://github.com/GT-Snix/rakndr" target="_blank" rel="noopener">Source code and issues on GitHub</a></p>
+    </footer>
+  </main>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

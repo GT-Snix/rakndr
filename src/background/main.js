@@ -6,6 +6,7 @@ import { finishFocus, passTime, startFocus } from "../core/focus.js";
 import { makePromise, reminders } from "../core/promise.js";
 import { callIt, nounFor } from "../core/species.js";
 import { load, save, update } from "../core/store.js";
+import { cleanSettings } from "../core/settings.js";
 import {
   D_TAG, KIND, SYNC_EVERY_MINUTES, addFriend, applyEvents, codeFor, removeFriend, summaryEvent,
 } from "../core/friends.js";
@@ -24,7 +25,11 @@ async function start() {
 
 const FRIENDS = "rakndr-friends";
 
-chrome.runtime.onInstalled.addListener(start);
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  await start();
+  // First install: say hello properly, once.
+  if (reason === "install") chrome.tabs.create({ url: chrome.runtime.getURL("welcome/welcome.html") });
+});
 chrome.runtime.onStartup.addListener(start);
 
 const FOCUS = "rakndr-focus";
@@ -102,6 +107,16 @@ async function notify(title, message, id = "") {
   });
 }
 
+// Start over: tell friends you stopped, forget everything, and lay a new egg.
+async function eraseEverything() {
+  const state = await load();
+  if (state.friends.on) await friendsOff().catch(() => {});
+  await chrome.alarms.clearAll();
+  await chrome.storage.local.clear();
+  await start();
+  return load();
+}
+
 // --- friends --------------------------------------------------------------
 
 // The secret key lives under its own storage key, so it never travels with
@@ -177,7 +192,7 @@ async function handle(msg) {
     case "get-state":
       return load();
     case "set-settings":
-      return update((s) => ({ ...s, settings: { ...s.settings, ...msg.settings } }));
+      return update((s) => ({ ...s, settings: { ...s.settings, ...cleanSettings(msg.settings) } }));
     case "shorts-open":
       return update(shortsOpened);
     case "shorts-swipe":
@@ -217,6 +232,11 @@ async function handle(msg) {
     }
     case "friends-remove":
       return update((s) => removeFriend(s, msg.code));
+    case "erase-everything":
+      return eraseEverything();
+    case "open-settings":
+      await chrome.runtime.openOptionsPage();
+      return null;
     case "open-promise":
       await openPromise();
       return null;

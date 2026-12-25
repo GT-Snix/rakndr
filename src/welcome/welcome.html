@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rakndr: you have an egg</title>
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main>
+    <canvas id="dragon" width="48" height="48" aria-hidden="true"></canvas>
+    <h1>Something is in this egg.</h1>
+    <p class="lead">It's yours now. Finish one focus session and it hatches. Nobody knows what's inside until then, not even me.</p>
+
+    <section id="access" class="warn" hidden>
+      <p><strong>One thing first.</strong> Site access for Rakndr is switched off, so the egg can't show up on your pages or ask about Shorts.</p>
+      <button type="button" id="access-fix">Let it on my pages</button>
+    </section>
+
+    <ol class="how">
+      <li><strong>Focus feeds it.</strong> Start a session from the toolbar icon or by clicking the egg on any page. Study time is food.</li>
+      <li><strong>Shorts makes it ask.</strong> Open YouTube Shorts and it asks what you're there for, and counts how many times you came back today. It doesn't block anything. You decide.</li>
+      <li><strong>Then you promise.</strong> When it hatches you give it a name and a promise: how long you'll study, how many Shorts is enough. It remembers.</li>
+    </ol>
+
+    <div id="start-box">
+      <button type="button" id="start">Start a 25 minute focus now</button>
+      <p class="hint center">Or later. The egg will be in the corner of your pages, waiting.</p>
+    </div>
+    <p id="started" class="note" role="status" hidden>Running. Go do your work; it will tell you when the 25 minutes are up. You can close this tab.</p>
+
+    <p class="small">Everything stays in this browser. No account, nothing sent anywhere unless you turn on Friends. <button type="button" id="settings" class="link">Settings</button></p>
+  </main>
+  <script type="module" src="welcome.js"></script>
+</body>
+</html>

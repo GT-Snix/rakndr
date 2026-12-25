@@ -16,9 +16,9 @@ So Rakndr doesn't block anything. It asks. When you open Shorts, the creature yo
 
 ## What version 1 will do
 
-- An egg appears when you install it, with nothing to set up. Your first focus session hatches it, and the egg decides who comes out: a dragon, a duckling, a tadpole, a red panda cub or a caterpillar.
+- An egg appears when you install it, with a one-page hello and nothing to set up. Your first focus session hatches it, and the egg decides who comes out: a dragon, a duckling, a tadpole, a red panda cub or a caterpillar.
 - When it hatches, you name it and make it a promise, like "two hours of study a day and no more than five Shorts", plus why, in your own words. It remembers. You can change the promise, but the change starts the next day, and it keeps count.
-- It sits or roams in a corner of whatever page you're on. You can shrink it or hide it.
+- It sits or roams in a corner of whatever page you're on. You can shrink it, hide it, or keep it off certain sites (say, your video calls). The Shorts question still works everywhere.
 - Click it once for its stats: level, hunger (how much you've been slacking), mood, energy, and your streak.
 - Double click it to pet it.
 - Open YouTube Shorts and it asks what you're there for. It also counts opens (3/5 today) and how many Shorts you've swiped.
@@ -26,6 +26,7 @@ So Rakndr doesn't block anything. It asks. When you open Shorts, the creature yo
 - Reminders of your promise as system notifications: how yesterday went, an evening nudge if today's study isn't done, and when it gets hungry. Each one at most once.
 - Past your Shorts limit, it quotes your own reason back to you.
 - A pop-out window that floats over everything on your screen, where the browser supports it (Chrome, Edge, Brave; it also worked in my Firefox 162 tests).
+- A settings page, where you can also download everything it knows about you as a file, or erase it all and start from a new egg.
 - Friend codes and a weekly leaderboard with friends, with no accounts and no server of mine. It's off until you turn it on.
 
 ## What it won't do

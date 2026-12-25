@@ -83,6 +83,7 @@ for (const [id, page] of [["name-me", "promise"], ["promise-open", "promise"], [
     window.close();
   });
 }
+$("settings").addEventListener("click", () => { chrome.runtime.openOptionsPage(); window.close(); });
 $("stop").addEventListener("click", async () => render(await chrome.runtime.sendMessage({ type: "focus-stop" })));
 // Follow changes made elsewhere, like a session finishing while the popup is open.
 chrome.storage.onChanged.addListener((changes, area) => {
