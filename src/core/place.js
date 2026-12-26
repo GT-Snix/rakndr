@@ -1,5 +1,5 @@
-// Where the dragon and its card go on the page.
-// The dragon's spot is saved as fractions of the free space (0..1), so it
+// Where the pet and its card go on the page.
+// The pet's spot is saved as fractions of the free space (0..1), so it
 // stays in "the bottom right" whatever size the window is.
 
 export const MARGIN = 12;

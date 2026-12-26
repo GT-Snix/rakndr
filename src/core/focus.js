@@ -1,4 +1,4 @@
-// Focus sessions, and how the dragon's body changes with time.
+// Focus sessions, and how the pet's body changes with time.
 // Study feeds it. Time without study makes it hungry and tired.
 
 import { clamp100, levelFor } from "./state.js";

@@ -1,4 +1,4 @@
-// Pop-out: the dragon in its own small window that stays on top of everything,
+// Pop-out: the pet in its own small window that stays on top of everything,
 // even other apps. Uses Document Picture-in-Picture, which only Chromium
 // browsers have, so the button only shows up there. The window closes when
 // the tab that opened it closes or leaves the page.

@@ -1,4 +1,4 @@
-// What the dragon says when you click it. Add your own: keep them short,
+// What the pet says when you click it. Add your own: keep them short,
 // kind, and a little bit guilty. {opens} and {streak} get filled in.
 
 export const LINES = {

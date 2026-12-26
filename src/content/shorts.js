@@ -1,4 +1,4 @@
-// The reason Rakndr exists. When you open YouTube Shorts, the dragon asks what
+// The reason Rakndr exists. When you open YouTube Shorts, the pet asks what
 // you're there for, pauses the video until you answer, and counts every Short.
 //
 // It never blocks: "Just one" and "Five minutes" always work. It just makes

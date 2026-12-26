@@ -1,4 +1,4 @@
-// The dragon on every page: sits or roams, can be dragged, shows its stats on
+// The pet on every page: sits or roams, can be dragged, shows its stats on
 // a click and gets petted on a double click.
 //
 // Browsers don't load content scripts as modules, so scripts/build.mjs joins

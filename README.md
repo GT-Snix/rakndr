@@ -2,11 +2,9 @@
 
 A small creature that hatches in your browser and keeps you honest about YouTube Shorts.
 
-This is being built in public. Version 1 doesn't exist yet. It's due on December 27, 2026, and this repo shows the progress day by day.
+![An egg in the corner of a page cracks open after a focus session, and a caterpillar comes out and says hello](docs/hatch.gif)
 
-![The five creatures that can hatch: a dragon, a duckling, a tadpole, a red panda cub and a caterpillar, going through their moods](docs/cast.gif)
-
-![The dragon on a web page, showing its stats](docs/on-page.png)
+Version 1 is due on December 27, 2026. This repo was built in public, one day at a time; [ROADMAP.md](ROADMAP.md) has the log.
 
 ## Why
 
@@ -14,7 +12,15 @@ I lose hours to Shorts. I've tried blocker extensions, and every one of them fai
 
 So Rakndr doesn't block anything. It asks. When you open Shorts, the creature you hatched yourself asks what you're there for, counts how many times you've come back today, and reminds you of the promise you made to it. Study time feeds it. Mindless scrolling leaves it hungry. That's the whole idea: guilt, but also motivation, because it grows when you do.
 
-## What version 1 will do
+![Opening Shorts: a red panda cub asks "What are you here for?", says it's the 4th time today against a promise of 3, and quotes the reason back. Choosing Leave Shorts goes back to the notes, where it says "Good choice. I'm proud of you."](docs/shorts.gif)
+
+## Who hatches
+
+Your first finished focus session cracks the egg, and the egg decides who's inside: a dragon, a duckling, a tadpole, a red panda cub or a caterpillar. You find out when it hatches, and then it's yours.
+
+![The five creatures going through their moods](docs/cast.gif)
+
+## What it does
 
 - An egg appears when you install it, with a one-page hello and nothing to set up. Your first focus session hatches it, and the egg decides who comes out: a dragon, a duckling, a tadpole, a red panda cub or a caterpillar.
 - When it hatches, you name it and make it a promise, like "two hours of study a day and no more than five Shorts", plus why, in your own words. It remembers. You can change the promise, but the change starts the next day, and it keeps count.
@@ -29,19 +35,9 @@ So Rakndr doesn't block anything. It asks. When you open Shorts, the creature yo
 - A settings page, where you can also download everything it knows about you as a file, or erase it all and start from a new egg.
 - Friend codes and a weekly leaderboard with friends, with no accounts and no server of mine. It's off until you turn it on.
 
-## What it won't do
-
-- It won't stop you from turning it off. Nothing in a browser can, and pretending otherwise is how the other blockers lost me.
-- It can't see other apps, only the browser.
-- It can't appear on browser-internal pages like `chrome://` or the extension stores.
-
 ## Privacy
 
-There are no accounts and no sign-up. Everything stays in your browser, unless you turn on Friends.
-
-If you do, Rakndr posts a small note to public [Nostr](https://nostr.com) relays every 12 hours: your pet's name, what kind it is, its level and streak, and this week's study minutes, Shorts opens and kept days. Nothing about which sites you visit. The note is signed, so nobody can fake yours, but it is not encrypted: anyone who knows your friend code can read it. Turning Friends off replaces it with a note that says you stopped, and every note expires after 30 days anyway. The relays are run by other people; the list is in `src/background/relays.js`.
-
-Your friend code is the start of a key that was made on your computer and never leaves it.
+No accounts, no analytics, no server of mine. Everything stays in your browser unless you turn on Friends, which posts a small signed (not encrypted) weekly summary to public Nostr relays every 12 hours. [PRIVACY.md](PRIVACY.md) lists exactly what's stored, what each permission is for, and what Friends sends. You can download or erase all of it from Settings.
 
 ## Install
 
@@ -60,9 +56,9 @@ npm run build     # builds dist/chrome and dist/firefox, plus a zip of each
 Chrome: open `chrome://extensions`, turn on Developer mode, click Load unpacked, and pick `dist/chrome`.
 Firefox: open `about:debugging`, click This Firefox, then Load Temporary Add-on, and pick `dist/firefox/manifest.json`.
 
-## Progress
+## Helping
 
-See [ROADMAP.md](ROADMAP.md) for the plan and [IDEAS.md](IDEAS.md) for the loose notes. Want to draw? [docs/ART.md](docs/ART.md) explains how the creatures are made. Want to write? The things it says are in [src/core/lines.js](src/core/lines.js).
+Bug reports, ideas, lines for the pet to say, and art are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how it's put together and how to send a change. [docs/ART.md](docs/ART.md) covers the creatures, and [IDEAS.md](IDEAS.md) and [ROADMAP.md](ROADMAP.md) say where it's going. Found a security problem? See [SECURITY.md](SECURITY.md).
 
 ## License
 

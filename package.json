@@ -1,8 +1,8 @@
 {
   "name": "rakndr",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
-  "description": "A small dragon that lives in your browser and keeps you honest about YouTube Shorts.",
+  "description": "A small creature that hatches in your browser and keeps you honest about YouTube Shorts.",
   "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {

@@ -1,0 +1,19 @@
+name: An idea
+description: Something Rakndr could do, say or look like.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it would help
+      description: What happens to you today that this would change?
+  - type: markdown
+    attributes:
+      value: |
+        Rakndr tries to stay small: no accounts, no server, nothing leaves the browser unless you turn it on. Ideas that fit that are much more likely to happen.

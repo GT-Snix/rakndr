@@ -1,4 +1,4 @@
-// The page where you name the dragon and make it a promise.
+// The page where you name the pet and make it a promise.
 // Opened when the egg hatches, from the popup, or from the dragon's card.
 
 import { NAME_MAX, STUDY_CHOICES, WHY_MAX, promiseSentence } from "../core/promise.js";

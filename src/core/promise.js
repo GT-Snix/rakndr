@@ -1,4 +1,4 @@
-// The promise you make the dragon when it hatches, and the reminders that
+// The promise you make your pet when it hatches, and the reminders that
 // quote it back to you. Pure functions, so they're tested in Node.
 
 import { dayKey } from "./state.js";

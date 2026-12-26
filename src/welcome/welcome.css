@@ -6,6 +6,7 @@
 .how strong { color: #1d1b18; }
 .center { text-align: center; }
 .small { margin: 18px 0 0; font-size: 13px; color: #6b6357; text-align: center; }
+.small a { color: #a0592a; font-weight: 600; }
 button.link { display: inline; width: auto; margin: 0; padding: 0; border: 0; background: none; color: #a0592a;
               text-decoration: underline; font: inherit; font-weight: 600; }
 button.link:hover { background: none; color: #1d1b18; }

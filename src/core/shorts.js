@@ -1,4 +1,4 @@
-// Spotting YouTube Shorts, and the words the dragon uses when you open one.
+// Spotting YouTube Shorts, and the words the pet uses when you open one.
 // Pure functions, so they're tested in Node.
 
 const SHORTS = /^https:\/\/(?:www\.|m\.)?youtube\.com\/shorts\/([\w-]{5,})/;

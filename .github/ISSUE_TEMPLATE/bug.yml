@@ -1,0 +1,39 @@
+name: Something's broken
+description: The pet, the Shorts question, a timer or anything else isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen?
+      placeholder: |
+        1. Open a Short
+        2. Press "Just one"
+        3. Swipe to the next one
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 143, Firefox 146, Brave 1.85 ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Rakndr version
+      description: At the bottom of the Settings page.
+      placeholder: "1.0.0"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots help. Please don't paste your downloaded data file; it has your pet's name and promise in it.
