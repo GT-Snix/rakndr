@@ -13,6 +13,6 @@ The first release.
 - A pop-out window that floats above other apps, in Chromium browsers.
 - Friends: friend codes and a weekly leaderboard over public Nostr relays, with no accounts. Off until you turn it on.
 - Settings page with data download and erase. A welcome page on first install.
-- Works in Chrome, Edge, Brave, Arc and other Chromium browsers, and in Firefox 140 or newer.
+- Works in Chrome, Edge, Brave, Arc and other Chromium browsers, and in Firefox 140 or newer (unsigned for now, so Firefox runs it as a temporary add-on, or permanently in Developer Edition and Nightly).
 
 Full day-by-day log in [ROADMAP.md](ROADMAP.md).

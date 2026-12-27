@@ -43,7 +43,12 @@ No accounts, no analytics, no server of mine. Everything stays in your browser u
 
 Rakndr isn't in the browser stores. It's installed from [the latest release](https://github.com/GT-Snix/rakndr/releases/latest).
 
-**Firefox** (version 140 or newer, desktop): click `rakndr-1.0.0.xpi` on the release page and choose Add. It's signed by Mozilla, and it updates itself when a new version comes out.
+**Firefox** (version 140 or newer, desktop): there's no Mozilla-signed build yet, and normal Firefox only keeps signed add-ons. For now:
+
+- To try it: download `rakndr-firefox-1.0.0.zip`, unzip it, open `about:debugging`, click This Firefox, then Load Temporary Add-on, and pick `manifest.json` in the unzipped folder. Firefox removes it when it restarts.
+- To keep it: in Firefox Developer Edition or Nightly, set `xpinstall.signatures.required` to `false` in `about:config`, then use Install Add-on From File in `about:addons` and pick the zip.
+
+A signed version that installs in one click may come later.
 
 **Chrome, Brave, Edge, Arc, Opera and other Chromium browsers:**
 
