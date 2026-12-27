@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "rakndr@gt-snix": {
+      "updates": [
+        {
+          "version": "1.0.0",
+          "update_link": "https://github.com/GT-Snix/rakndr/releases/download/v1.0.0/rakndr-1.0.0.xpi"
+        }
+      ]
+    }
+  }
+}

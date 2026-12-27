@@ -29,6 +29,8 @@ const targets = {
         id: "rakndr@gt-snix",
         strict_min_version: "140.0",
         data_collection_permissions: { required: ["none"] },
+        // Signed builds from GitHub Releases check this file for new versions.
+        update_url: "https://raw.githubusercontent.com/GT-Snix/rakndr/main/updates.json",
       },
       gecko_android: {
         strict_min_version: "142.0",

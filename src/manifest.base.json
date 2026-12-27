@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Rakndr",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "description": "A small creature that hatches in your browser and keeps you honest about YouTube Shorts.",
   "homepage_url": "https://github.com/GT-Snix/rakndr",
   "permissions": ["storage", "alarms", "notifications"],

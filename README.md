@@ -4,7 +4,7 @@ A small creature that hatches in your browser and keeps you honest about YouTube
 
 ![An egg in the corner of a page cracks open after a focus session, and a caterpillar comes out and says hello](docs/hatch.gif)
 
-Version 1 is due on December 27, 2026. This repo was built in public, one day at a time; [ROADMAP.md](ROADMAP.md) has the log.
+Version 1.0 is out. It was built in public over ten days; [ROADMAP.md](ROADMAP.md) has the log.
 
 ## Why
 
@@ -41,7 +41,20 @@ No accounts, no analytics, no server of mine. Everything stays in your browser u
 
 ## Install
 
-Not ready yet. When v1 is out, it'll be a zip from Releases for Chrome, Brave, Edge and Arc (load it as an unpacked extension), and a signed file for Firefox that installs in one click.
+Rakndr isn't in the browser stores. It's installed from [the latest release](https://github.com/GT-Snix/rakndr/releases/latest).
+
+**Firefox** (version 140 or newer, desktop): click `rakndr-1.0.0.xpi` on the release page and choose Add. It's signed by Mozilla, and it updates itself when a new version comes out.
+
+**Chrome, Brave, Edge, Arc, Opera and other Chromium browsers:**
+
+1. Download `rakndr-chrome-1.0.0.zip` and unzip it somewhere you'll keep it. The browser loads it from that folder, so don't delete it.
+2. Open the extensions page (`chrome://extensions`, `brave://extensions`, `edge://extensions`).
+3. Turn on Developer mode.
+4. Click Load unpacked and pick the unzipped folder.
+
+The browser may remind you now and then that a developer-mode extension is installed. That's normal for anything outside the store. Chromium builds don't update themselves: to update, unzip the new version over the old folder and press the reload button on the extension.
+
+After installing, a welcome page opens and an egg appears in the corner of your pages.
 
 ## Building it yourself
 

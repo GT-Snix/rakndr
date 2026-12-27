@@ -2,7 +2,7 @@
 
 Short version: Rakndr keeps everything in your browser. There are no accounts, no analytics, no ads and no server of mine. The one exception is Friends, which is off until you turn it on, and is explained in full below.
 
-Last updated: December 26, 2026, for version 0.9. It will be checked again for 1.0.
+Last updated: December 27, 2026, for version 1.0.
 
 ## What it keeps, and where
 

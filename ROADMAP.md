@@ -1,6 +1,6 @@
 # Roadmap
 
-Version 1 is due on December 27, 2026. I'll tick things off here as they land.
+Version 1 came out on December 27, 2026, ten days after the first commit. This is how it got there.
 
 ## v1.0
 
@@ -14,7 +14,7 @@ Version 1 is due on December 27, 2026. I'll tick things off here as they land.
 - [x] Between 7 and 8: new art. The egg now hatches one of five creatures at random. Shorts counting fixes.
 - [x] Day 8: settings page, first run, bug fixing in both browsers
 - [x] Day 9: README with GIFs, contributing guide, issue templates, privacy page
-- [ ] Day 10: v1.0.0 release
+- [x] Day 10: v1.0.0 release
 
 ## After v1
 
